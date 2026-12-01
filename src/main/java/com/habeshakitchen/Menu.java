@@ -168,5 +168,26 @@ public class Menu {
                         "Invalid platter size: " + size);
         }
     }
+    /**
+     * Returns the price of a regular topping.
+     * Regular toppings are included with the platter.
+     *
+     * @param toppingName selected regular topping
+     * @return zero because regular toppings are included
+     */
+    public static double getRegularToppingPrice(String toppingName) {
+        return 0.00;
+    }
+
+    /**
+     * Returns the price of a condiment.
+     * Condiments are included with the platter.
+     *
+     * @param condimentName selected condiment
+     * @return zero because condiments are included
+     */
+    public static double getCondimentPrice(String condimentName) {
+        return 0.00;
+    }
 
 }
