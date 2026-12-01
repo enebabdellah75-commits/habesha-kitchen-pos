@@ -1,31 +1,48 @@
 package com.habeshakitchen;
 
 /**
- * Represents a topping that customers can add to their platter.
- * Toppings can have different categories and prices.
+ * Represents a topping selected for an Injera platter.
+ * A topping can belong to different categories and have
+ * a price and quantity.
  */
 public class Topping {
 
-    // Stores the name of the topping.
+    // Name of the selected topping.
     private String name;
 
-    // Identifies the topping category, such as regular or premium.
+    // Category of the topping (Meat, Premium, Regular, etc.).
     private String category;
 
-    // Stores the price of the topping.
+    // Price for one portion of this topping.
     private double price;
 
+    // Number of portions selected.
+    private int quantity;
+
     /**
-     * Creates a topping with its name, category, and price.
+     * Creates a topping with a default quantity of one.
      *
      * @param name topping name
      * @param category topping category
-     * @param price topping price
+     * @param price price per portion
      */
     public Topping(String name, String category, double price) {
+        this(name, category, price, 1);
+    }
+
+    /**
+     * Creates a topping with a specified quantity.
+     *
+     * @param name topping name
+     * @param category topping category
+     * @param price price per portion
+     * @param quantity number of portions
+     */
+    public Topping(String name, String category, double price, int quantity) {
         this.name = name;
         this.category = category;
         this.price = price;
+        this.quantity = quantity;
     }
 
     // Returns the topping name.
@@ -38,8 +55,18 @@ public class Topping {
         return category;
     }
 
-    // Returns the topping price.
+    // Returns the price per portion.
     public double getPrice() {
         return price;
+    }
+
+    // Returns the selected quantity.
+    public int getQuantity() {
+        return quantity;
+    }
+
+    // Calculates the total price for the selected quantity.
+    public double getTotalPrice() {
+        return price * quantity;
     }
 }

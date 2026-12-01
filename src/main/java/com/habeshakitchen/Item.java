@@ -1,3 +1,4 @@
+
 package com.habeshakitchen;
 
 import java.util.ArrayList;
@@ -37,5 +38,35 @@ public abstract class Item {
 
         // Firfir style is not selected by default.
         this.specialOption = false;
+    }
+
+    // Returns the selected platter size.
+    public String getSize() {
+        return size;
+    }
+
+    // Returns the selected platter or base type.
+    public String getPlatterType() {
+        return platterType;
+    }
+
+    // Returns the toppings selected for this item.
+    public List<Topping> getToppings() {
+        return toppings;
+    }
+
+    // Adds a topping to the selected item.
+    public void addTopping(Topping topping) {
+        toppings.add(topping);
+    }
+
+    // Returns whether Firfir style was selected.
+    public boolean isSpecialOption() {
+        return specialOption;
+    }
+
+    // Updates the Firfir style selection.
+    public void setSpecialOption(boolean specialOption) {
+        this.specialOption = specialOption;
     }
 }

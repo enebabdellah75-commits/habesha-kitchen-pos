@@ -2,26 +2,26 @@
 package com.habeshakitchen;
 
 /**
- * Represents a main side customers can add to their order.
- * Habesha Kitchen offers sides such as Lentil or Beef Sambusa.
+ * Represents an additional side item ordered at Habesha Kitchen.
+ * A side can have a name, type, and price.
  */
 public class Side {
 
-    // Stores the name of the side item.
+    // Name of the side item.
     private String name;
 
-    // Stores the selected side type.
+    // Type of side, such as Lentil or Beef Sambusa.
     private String type;
 
-    // Stores the side item price.
+    // Price of the side item.
     private double price;
 
     /**
-     * Creates a side with its name, type, and price.
+     * Creates a side item with the selected name, type, and price.
      *
-     * @param name side name
-     * @param type selected side type
-     * @param price side price
+     * @param name side item name
+     * @param type side item type
+     * @param price side item price
      */
     public Side(String name, String type, double price) {
         this.name = name;
@@ -29,19 +29,18 @@ public class Side {
         this.price = price;
     }
 
-    // Returns the side name.
+    // Returns the side item name.
     public String getName() {
         return name;
     }
 
-    // Returns the selected side type.
+    // Returns the side item type.
     public String getType() {
         return type;
     }
 
-    // Returns the side price.
+    // Returns the side item price.
     public double getPrice() {
         return price;
     }
 }
-

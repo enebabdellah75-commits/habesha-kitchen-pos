@@ -2,26 +2,26 @@
 package com.habeshakitchen;
 
 /**
- * Represents a beverage a customer can order at Habesha Kitchen.
+ * Represents a drink ordered at Habesha Kitchen.
  * Each drink has a name, size, and price.
  */
 public class Drink {
 
-    // Stores the selected beverage name.
+    // Name of the drink selected by the customer.
     private String name;
 
-    // Stores the selected drink size.
+    // Size of the drink (Small, Medium, or Large).
     private String size;
 
-    // Stores the price of the drink.
+    // Price of the selected drink.
     private double price;
 
     /**
-     * Creates a drink with its name, size, and price.
+     * Creates a drink with the selected name, size, and price.
      *
-     * @param name beverage name
-     * @param size beverage size
-     * @param price beverage price
+     * @param name drink name
+     * @param size selected drink size
+     * @param price drink price
      */
     public Drink(String name, String size, double price) {
         this.name = name;
@@ -29,19 +29,18 @@ public class Drink {
         this.price = price;
     }
 
-    // Returns the beverage name.
+    // Returns the drink name.
     public String getName() {
         return name;
     }
 
-    // Returns the beverage size.
+    // Returns the selected drink size.
     public String getSize() {
         return size;
     }
 
-    // Returns the beverage price.
+    // Returns the drink price.
     public double getPrice() {
         return price;
     }
 }
-
