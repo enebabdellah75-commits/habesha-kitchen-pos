@@ -124,5 +124,27 @@ public class Menu {
                         "Invalid platter size: " + size);
         }
     }
+    /**
+     * Returns the premium topping price based on platter size.
+     *
+     * @param size selected platter size
+     * @return premium topping price
+     */
+    public static double getPremiumToppingPrice(String size) {
+
+        // Determine the premium topping price using platter size.
+        switch (size) {
+            case "Single":
+                return 0.75;
+            case "Combo":
+                return 1.50;
+            case "Family":
+                return 2.25;
+            default:
+                throw new IllegalArgumentException(
+                        "Invalid platter size: " + size);
+        }
+    }
+
 
 }
