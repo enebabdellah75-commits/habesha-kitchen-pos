@@ -1,7 +1,9 @@
 
+
 # Habesha Kitchen POS - Initial Class Diagram
 
 ## Project Overview
+
 Habesha Kitchen is a command-line point-of-sale application for an Ethiopian restaurant. Customers can customize an injera platter, add drinks or sides, review their order, and complete checkout.
 
 ## Initial Class Design
@@ -9,84 +11,77 @@ Habesha Kitchen is a command-line point-of-sale application for an Ethiopian res
 ```mermaid
 classDiagram
 
-    class Order {
-        -List~Item~ items
-        -List~Drink~ drinks
-        -List~Side~ sides
-        +addItem(Item item)
-        +addDrink(Drink drink)
-        +addSide(Side side)
-        +calculateTotal() double
-        +displayOrder()
-    }
-
     class Item {
         <<abstract>>
         -String size
         -String platterType
         -List~Topping~ toppings
         -boolean specialOption
-        +calculatePrice() double
-        +displayDetails()
     }
 
     class InjeraPlatter {
-        +calculatePrice() double
-        +displayDetails()
+        +InjeraPlatter(String size, String platterType)
     }
 
     class Topping {
         -String name
         -String category
         -double price
+        +getName() String
+        +getCategory() String
         +getPrice() double
+    }
+
+    class Order {
+        -List~Item~ items
+        +Order()
+        +addItem(Item item) void
+        +getItems() List~Item~
     }
 
     class Drink {
         -String name
         -String size
         -double price
+        +Drink(String name, String size, double price)
+        +getName() String
+        +getSize() String
         +getPrice() double
     }
 
     class Side {
         -String name
+        -String type
         -double price
+        +Side(String name, String type, double price)
+        +getName() String
+        +getType() String
         +getPrice() double
     }
 
-    class Receipt {
-        +generateReceipt(Order order)
-        +saveReceipt()
-    }
-
-    class OrderManager {
-        +startOrder()
-        +processOrder()
-        +checkout()
-    }
-
     Item <|-- InjeraPlatter
-    Order --> Item
-    Order --> Drink
-    Order --> Side
     Item --> Topping
-    OrderManager --> Order
-    Receipt --> Order
+    Order --> Item
 ```
 
 ## Core Product
+
 - Main product: Injera platter
-- Product sizes: Small, Medium, Large
-- Platter types: To be finalized
-- Toppings: To be finalized
-- Special customization: To be finalized
+- Product sizes: Single, Combo, Family
+- Platter types: Teff Injera, Mixed Injera, Barley Injera, Rice Bowl
+- Toppings: Meats, premium toppings, regular toppings
+- Condiments: Mitmita, Berbere, Awaze, Senafich, Datta, Lemon
+- Sides: Extra Injera Roll, Side Salad
+- Special customization: Firfir style
 
 ## Initial Design Notes
+
 - Item will be an abstract class to support customizable food items.
 - InjeraPlatter will represent the restaurant's main customizable product.
 - Topping will support different topping categories and prices.
-- Order will manage the items, drinks, and sides selected by the customer.
+- Order will manage the food items currently selected by the customer.
+- Drink will represent beverages added to an order.
+- Side will represent main side items added to an order.
 - Receipt will handle saving completed order details.
 - OrderManager will control the order process.
 
@@ -100,7 +95,7 @@ This diagram is an initial design and may change as the project progresses.
 - [x] Document initial design decisions
 
 ### Development
-- [ ] Create Java packages and classes
+- [x] Create Java packages and foundational classes
 - [ ] Implement the core product
 - [ ] Implement toppings and customization
 - [ ] Implement drinks and sides
