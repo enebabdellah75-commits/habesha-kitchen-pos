@@ -80,4 +80,49 @@ public class Menu {
                         "Invalid platter size: " + size);
         }
     }
+
+    /**
+     * Returns the meat price based on the selected platter size.
+     *
+     * @param size selected platter size
+     * @return meat price
+     */
+    public static double getMeatPrice(String size) {
+
+        // Determine the meat price using the selected platter size.
+        switch (size) {
+            case "Single":
+                return 1.00;
+            case "Combo":
+                return 2.00;
+            case "Family":
+                return 3.00;
+            default:
+                throw new IllegalArgumentException(
+                        "Invalid platter size: " + size);
+        }
+    }
+
+    /**
+     * Returns the price for an extra meat portion based on platter size.
+     *
+     * @param size selected platter size
+     * @return extra meat price
+     */
+    public static double getExtraMeatPrice(String size) {
+
+        // Determine the extra meat price using the selected platter size.
+        switch (size) {
+            case "Single":
+                return 0.50;
+            case "Combo":
+                return 1.00;
+            case "Family":
+                return 1.50;
+            default:
+                throw new IllegalArgumentException(
+                        "Invalid platter size: " + size);
+        }
+    }
+
 }
