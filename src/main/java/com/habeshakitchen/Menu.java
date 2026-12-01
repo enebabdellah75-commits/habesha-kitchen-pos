@@ -243,6 +243,17 @@ public class Menu {
         return new Topping(name, CONDIMENT_CATEGORY, getCondimentPrice(name));
     }
 
+    /**
+     * Creates an extra meat topping with the price based on platter size.
+     *
+     * @param name name of the selected meat
+     * @param size selected platter size
+     * @return a Topping object with the extra meat price
+     */
+    public static Topping createExtraMeatTopping(String name, String size) {
+        return new Topping(name, MEAT_CATEGORY, getExtraMeatPrice(size));
+    }
+
 
 
 }
