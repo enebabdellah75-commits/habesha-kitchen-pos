@@ -233,5 +233,16 @@ public class Menu {
     public static Topping createPremiumTopping(String name, String size) {
         return new Topping(name, PREMIUM_CATEGORY, getPremiumToppingPrice(size));
     }
+    /**
+     * Creates a condiment that is included with the platter.
+     *
+     * @param name name of the selected condiment
+     * @return a Topping object with no additional cost
+     */
+    public static Topping createCondiment(String name) {
+        return new Topping(name, CONDIMENT_CATEGORY, getCondimentPrice(name));
+    }
+
+
 
 }
