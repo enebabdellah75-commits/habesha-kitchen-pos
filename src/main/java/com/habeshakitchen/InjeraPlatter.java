@@ -1,0 +1,20 @@
+
+package com.habeshakitchen;
+
+/**
+ * Represents a customizable Injera platter sold at Habesha Kitchen.
+ * This class inherits shared properties from the Item class.
+ */
+public class InjeraPlatter extends Item {
+
+    /**
+     * Creates an Injera platter using the selected size and base type.
+     *
+     * @param size selected platter size
+     * @param platterType selected injera or base type
+     */
+    public InjeraPlatter(String size, String platterType) {
+        // Pass the size and platter type to the parent Item constructor.
+        super(size, platterType);
+    }
+}
