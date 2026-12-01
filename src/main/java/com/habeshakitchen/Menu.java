@@ -139,6 +139,9 @@ public class Menu {
      * @param size selected platter size
      * @return premium topping price
      */
+
+
+
     public static double getPremiumToppingPrice(String size) {
 
         // Determine the premium topping price using platter size.
@@ -197,6 +200,16 @@ public class Menu {
      */
     public static double getCondimentPrice(String condimentName) {
         return 0.00;
+    }
+
+    /**
+     * Creates a regular topping that is included with the platter.
+     *
+     * @param name name of the selected regular topping
+     * @return a Topping object with no additional cost
+     */
+    public static Topping createRegularTopping(String name) {
+        return new Topping(name, REGULAR_CATEGORY, getRegularToppingPrice(name));
     }
 
     /**
