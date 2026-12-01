@@ -59,6 +59,9 @@ public class Menu {
     public static final List<String> SIGNATURE_ITEMS =
             List.of("Beyaynetu", "Doro Special", "Kitfo Special");
 
+    // Special customization option available for platters.
+    public static final String SPECIAL_OPTION = "Firfir Style";
+
     /**
      * Returns the base price of a platter based on its size.
      *
