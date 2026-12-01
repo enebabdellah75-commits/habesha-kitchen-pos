@@ -8,6 +8,12 @@ import java.util.List;
  */
 public class Menu {
 
+    // Topping categories used throughout the application.
+    public static final String MEAT_CATEGORY = "Meat";
+    public static final String PREMIUM_CATEGORY = "Premium";
+    public static final String REGULAR_CATEGORY = "Regular";
+    public static final String CONDIMENT_CATEGORY = "Condiment";
+
     // Available platter sizes.
     public static final List<String> PLATTER_SIZES =
             List.of("Single", "Combo", "Family");
