@@ -199,4 +199,15 @@ public class Menu {
         return 0.00;
     }
 
+    /**
+     * Creates a meat topping using the selected platter size.
+     *
+     * @param name name of the selected meat
+     * @param size selected platter size
+     * @return a Topping object with the correct meat price
+     */
+    public static Topping createMeatTopping(String name, String size) {
+        return new Topping(name, MEAT_CATEGORY, getMeatPrice(size));
+    }
+
 }
