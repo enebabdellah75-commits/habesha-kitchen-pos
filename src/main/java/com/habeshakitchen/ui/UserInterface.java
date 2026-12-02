@@ -400,6 +400,54 @@ public class UserInterface {
             }
         }
 
+
+        // Allow the customer to add multiple extra premium toppings.
+        boolean addingExtraPremium = true;
+
+        while (addingExtraPremium) {
+
+            System.out.println("\n===== EXTRA PREMIUM TOPPINGS =====");
+
+            for (int i = 0; i < Menu.PREMIUM_TOPPINGS.size(); i++) {
+                System.out.println((i + 1) + ") " + Menu.PREMIUM_TOPPINGS.get(i));
+            }
+
+            System.out.println("0) Finish extra premium toppings");
+            System.out.print("Choose an extra premium topping: ");
+
+            String extraPremiumChoice = scanner.nextLine();
+
+            if (extraPremiumChoice.equals("0")) {
+                addingExtraPremium = false;
+                System.out.println("\nFinished selecting extra premium toppings.");
+            } else {
+                try {
+                    int premiumIndex = Integer.parseInt(extraPremiumChoice) - 1;
+
+                    if (premiumIndex >= 0
+                            && premiumIndex < Menu.PREMIUM_TOPPINGS.size()) {
+
+                        String premiumName = Menu.PREMIUM_TOPPINGS.get(premiumIndex);
+
+                        // Create the extra premium topping using the platter size.
+                        Topping extraPremium =
+                                Menu.createExtraPremiumTopping(premiumName, size);
+
+                        platter.addTopping(extraPremium);
+
+                        System.out.println(premiumName + " extra portion added!");
+
+                    } else {
+                        System.out.println("\nInvalid selection. Try again.");
+                    }
+
+                } catch (NumberFormatException e) {
+                    System.out.println("\nPlease enter a valid number.");
+                }
+            }
+        }
+
+
         // Ask whether the customer wants Firfir Style.
         System.out.println("\n===== SPECIAL CUSTOMIZATION =====");
         System.out.println("1) Firfir Style");
