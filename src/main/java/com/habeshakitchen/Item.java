@@ -65,6 +65,23 @@ public abstract class Item {
         toppings.add(topping);
     }
 
+    /**
+     * Calculates the combined price of all toppings on this item.
+     *
+     * @return total cost of the selected toppings
+     */
+    public double getToppingsTotal() {
+        double total = 0.00;
+
+        // Add the price of each selected topping.
+        for (Topping topping : toppings) {
+            total += topping.getTotalPrice();
+        }
+
+        return total;
+    }
+
+
     // Returns whether Firfir style was selected.
     public boolean isSpecialOption() {
         return specialOption;
