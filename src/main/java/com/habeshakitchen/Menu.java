@@ -89,6 +89,35 @@ public class Menu {
                         "Invalid platter size: " + size);
         }
     }
+    /**
+     * Creates an Injera platter using the selected size and base type.
+     *
+     * @param size selected platter size
+     * @param platterType selected platter base
+     * @return a new InjeraPlatter
+     */
+
+    /**
+     * Creates an Injera platter using the selected size and base type.
+     *
+     * @param size selected platter size
+     * @param platterType selected platter base
+     * @return a new InjeraPlatter
+     */
+    public static InjeraPlatter createPlatter(String size, String platterType) {
+
+        // Make sure the selected size is available on the menu.
+        if (!PLATTER_SIZES.contains(size)) {
+            throw new IllegalArgumentException("Invalid platter size: " + size);
+        }
+
+        // Make sure the selected platter base is available.
+        if (!PLATTER_TYPES.contains(platterType)) {
+            throw new IllegalArgumentException("Invalid platter type: " + platterType);
+        }
+
+        return new InjeraPlatter(size, platterType);
+    }
 
     /**
      * Returns the drink price based on the selected size.

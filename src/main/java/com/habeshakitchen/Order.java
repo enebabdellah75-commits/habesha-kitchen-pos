@@ -158,7 +158,18 @@ public class Order {
                 && sides.isEmpty();
     }
 
-
+    /**
+     * Checks whether the order meets the requirements for checkout.
+     * An order must contain at least one platter, drink, or main side.
+     *
+     * @return true if the order contains at least one item, drink, or side
+     */
+    public boolean canCheckout() {
+        return !items.isEmpty()
+                || !drinks.isEmpty()
+                || !sides.isEmpty();
+    }
+    
     /**
      * Calculates the total cost of all items, drinks, and sides in the order.
      *

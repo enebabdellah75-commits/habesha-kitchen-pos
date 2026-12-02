@@ -64,7 +64,14 @@ public class Topping {
     public int getQuantity() {
         return quantity;
     }
-
+    /**
+     * Updates the number of portions selected.
+     *
+     * @param quantity new number of portions
+     */
+    public void setQuantity(int quantity) {
+        this.quantity = quantity;
+    }
     // Calculates the total price for the selected quantity.
     public double getTotalPrice() {
         return price * quantity;
