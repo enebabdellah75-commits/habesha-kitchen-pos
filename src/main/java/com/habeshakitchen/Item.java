@@ -20,6 +20,7 @@ public abstract class Item {
     // Stores the toppings selected for this platter.
     private List<Topping> toppings;
 
+
     // Indicates whether the customer selected Firfir style.
     private boolean specialOption;
 
@@ -32,6 +33,7 @@ public abstract class Item {
     public Item(String size, String platterType) {
         this.size = size;
         this.platterType = platterType;
+
 
         // Start with an empty topping list so toppings can be added later.
         this.toppings = new ArrayList<>();
