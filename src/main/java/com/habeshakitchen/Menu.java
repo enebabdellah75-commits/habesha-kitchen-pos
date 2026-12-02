@@ -123,6 +123,17 @@ public class Menu {
     }
 
     /**
+     * Creates a main side using the selected side name and type.
+     *
+     * @param name selected side name
+     * @param type selected side type
+     * @return a Side object with the correct price
+     */
+    public static Side createMainSide(String name, String type) {
+        return new Side(name, type, getMainSidePrice());
+    }
+
+    /**
      * Creates a drink using its name and selected size.
      *
      * @param name selected drink name
