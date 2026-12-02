@@ -36,6 +36,7 @@ public class UserInterface {
             switch (choice) {
                 case "1":
                     System.out.println("\nStarting a new order...");
+                    displayOrderScreen();
                     break;
 
                 case "0":
@@ -49,4 +50,53 @@ public class UserInterface {
             }
         }
     }
+
+    /**
+     * Displays the order menu and its available options.
+     */
+    public void displayOrderScreen() {
+
+        boolean ordering = true;
+
+        while (ordering) {
+
+            System.out.println("\n===== YOUR ORDER =====");
+            System.out.println("1) Add Item");
+            System.out.println("2) Add Drink");
+            System.out.println("3) Add Main Side");
+            System.out.println("4) Checkout");
+            System.out.println("0) Cancel Order");
+            System.out.print("Choose an option: ");
+
+            String choice = scanner.nextLine();
+
+            switch (choice) {
+                case "1":
+                    System.out.println("\nAdd Item selected.");
+                    break;
+
+                case "2":
+                    System.out.println("\nAdd Drink selected.");
+                    break;
+
+                case "3":
+                    System.out.println("\nAdd Main Side selected.");
+                    break;
+
+                case "4":
+                    System.out.println("\nCheckout selected.");
+                    break;
+
+                case "0":
+                    System.out.println("\nOrder cancelled.");
+                    ordering = false;
+                    break;
+
+                default:
+                    System.out.println("\nInvalid option. Please choose 0 through 4.");
+                    break;
+            }
+        }
+    }
+
 }
