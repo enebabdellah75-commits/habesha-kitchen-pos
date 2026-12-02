@@ -157,5 +157,35 @@ public class Order {
                 && drinks.isEmpty()
                 && sides.isEmpty();
     }
+
+
+    /**
+     * Calculates the total cost of all items, drinks, and sides in the order.
+     *
+     * @return total order price
+     */
+    public double getTotalPrice() {
+        double total = 0.00;
+
+        // Add the price of every food item.
+        for (Item item : items) {
+            if (item instanceof InjeraPlatter) {
+                total += ((InjeraPlatter) item).getPrice();
+            }
+        }
+
+        // Add the price of every drink.
+        for (Drink drink : drinks) {
+            total += drink.getPrice();
+        }
+
+        // Add the price of every main side.
+        for (Side side : sides) {
+            total += side.getPrice();
+        }
+
+        return total;
+    }
+
 }
 
