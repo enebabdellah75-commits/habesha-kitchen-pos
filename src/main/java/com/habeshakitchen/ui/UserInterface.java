@@ -1,11 +1,10 @@
-
-
-
 package com.habeshakitchen.ui;
 
 import java.util.Scanner;
 import com.habeshakitchen.Side;
 import com.habeshakitchen.*;
+import com.habeshakitchen.Item;
+
 
 /**
  * Handles the customer-facing menus for Habesha Kitchen POS.
@@ -92,7 +91,12 @@ public class UserInterface {
                     break;
 
                 case "4":
-                    System.out.println("\nCheckout selected.");
+                    displayCheckoutScreen();
+
+                    // Return to the home screen if the order was cancelled.
+                    if (currentOrder == null) {
+                        ordering = false;
+                    }
                     break;
 
                 case "0":
@@ -609,6 +613,77 @@ public class UserInterface {
 
         } catch (NumberFormatException e) {
             System.out.println("\nPlease enter a valid number.");
+        }
+    }
+    /**
+     * Displays the current order and asks the customer to confirm or cancel.
+     */
+    private void displayCheckoutScreen() {
+
+        System.out.println("\n========== CHECKOUT ==========");
+
+        // Display all platters in the order.
+        System.out.println("\n===== PLATTERS =====");
+
+        for (int i = 0; i < currentOrder.getItems().size(); i++) {
+
+            Item item = currentOrder.getItems().get(i);
+
+            System.out.println("\nPlatter " + (i + 1));
+            System.out.println("Type: " + item.getPlatterType());
+            System.out.println("Size: " + item.getSize());
+
+            // Display the special customization if selected.
+            if (item.isSpecialOption()) {
+                System.out.println("Special Option: Firfir Style");
+            }
+
+            System.out.println("Toppings:");
+
+            for (Topping topping : item.getToppings()) {
+                System.out.println("- " + topping.getName()
+                        + " x" + topping.getQuantity());
+            }
+
+            System.out.printf("Platter Price: $%.2f%n",
+                    Menu.getPlatterPrice(item.getSize()) + item.getToppingsTotal());
+        }
+
+        // Display all drinks in the order.
+        System.out.println("\n===== DRINKS =====");
+
+        for (Drink drink : currentOrder.getDrinks()) {
+            System.out.println(drink.getSize() + " " + drink.getName());
+            System.out.printf("Price: $%.2f%n", drink.getPrice());
+        }
+
+        // Display all main sides in the order.
+        System.out.println("\n===== MAIN SIDES =====");
+
+        for (Side side : currentOrder.getSides()) {
+            System.out.println(side.getName() + " - " + side.getType());
+            System.out.printf("Price: $%.2f%n", side.getPrice());
+        }
+
+        // Display the complete order total.
+        System.out.println("\n==============================");
+        System.out.printf("TOTAL: $%.2f%n", currentOrder.getTotalPrice());
+        System.out.println("==============================");
+
+        System.out.println("\n1) Confirm Order");
+        System.out.println("0) Cancel Order");
+        System.out.print("Choose an option: ");
+
+        String choice = scanner.nextLine();
+
+        if (choice.equals("1")) {
+            System.out.println("\nOrder confirmed.");
+            // Receipt creation will be added in the next step.
+        } else if (choice.equals("0")) {
+            currentOrder = null;
+            System.out.println("\nOrder cancelled. Returning home.");
+        } else {
+            System.out.println("\nInvalid selection. Returning to order screen.");
         }
     }
 
