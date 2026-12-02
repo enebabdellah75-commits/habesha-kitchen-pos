@@ -112,6 +112,17 @@ public class Menu {
         }
     }
 
+    /**
+     * Creates a drink using its name and selected size.
+     *
+     * @param name selected drink name
+     * @param size selected drink size
+     * @return a Drink object with the correct price
+     */
+    public static Drink createDrink(String name, String size) {
+        return new Drink(name, size, getDrinkPrice(size));
+    }
+
 
     /**
      * Returns the meat price based on the selected platter size.
@@ -119,6 +130,7 @@ public class Menu {
      * @param size selected platter size
      * @return meat price
      */
+
     public static double getMeatPrice(String size) {
 
         // Determine the meat price using the selected platter size.
