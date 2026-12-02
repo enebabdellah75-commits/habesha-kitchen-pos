@@ -4,7 +4,7 @@
 package com.habeshakitchen.ui;
 
 import java.util.Scanner;
-
+import com.habeshakitchen.Side;
 import com.habeshakitchen.*;
 
 /**
@@ -88,7 +88,7 @@ public class UserInterface {
                     break;
 
                 case "3":
-                    System.out.println("\nAdd Main Side selected.");
+                    displayAddMainSideScreen();
                     break;
 
                 case "4":
@@ -574,4 +574,42 @@ public class UserInterface {
             System.out.println("\nPlease enter a valid number.");
         }
     }
+    /**
+     * Displays the screen for adding a main side to the current order.
+     * The customer selects a side type.
+     */
+    private void displayAddMainSideScreen() {
+
+        System.out.println("\n===== ADD MAIN SIDE =====");
+
+        // Display available main side options.
+        for (int i = 0; i < Menu.MAIN_SIDES.size(); i++) {
+            System.out.println((i + 1) + ") " + Menu.MAIN_SIDES.get(i));
+        }
+
+        System.out.print("Choose a main side: ");
+        String sideChoice = scanner.nextLine();
+
+        try {
+            int sideIndex = Integer.parseInt(sideChoice) - 1;
+
+            if (sideIndex < 0 || sideIndex >= Menu.MAIN_SIDES.size()) {
+                System.out.println("\nInvalid side selection.");
+                return;
+            }
+
+            String sideName = Menu.MAIN_SIDES.get(sideIndex);
+
+            // Create the main side and add it to the current order.
+            Side side = Menu.createMainSide(sideName, "Regular");
+            currentOrder.addSide(side);
+
+            System.out.println("\n" + sideName + " added!");
+            System.out.printf("Price: $%.2f%n", side.getPrice());
+
+        } catch (NumberFormatException e) {
+            System.out.println("\nPlease enter a valid number.");
+        }
+    }
+
 }
