@@ -308,6 +308,52 @@ public class UserInterface {
             }
         }
 
+// Allow the customer to choose multiple condiments.
+        boolean addingCondiments = true;
+
+        while (addingCondiments) {
+
+            System.out.println("\n===== CONDIMENTS =====");
+
+            for (int i = 0; i < Menu.CONDIMENTS.size(); i++) {
+                System.out.println((i + 1) + ") " + Menu.CONDIMENTS.get(i));
+            }
+
+            System.out.println("0) Finish condiment selection");
+            System.out.print("Choose a condiment: ");
+
+            String condimentChoice = scanner.nextLine();
+
+            if (condimentChoice.equals("0")) {
+                addingCondiments = false;
+                System.out.println("\nFinished selecting condiments.");
+            } else {
+                try {
+                    int condimentIndex = Integer.parseInt(condimentChoice) - 1;
+
+                    if (condimentIndex >= 0
+                            && condimentIndex < Menu.CONDIMENTS.size()) {
+
+                        String condimentName = Menu.CONDIMENTS.get(condimentIndex);
+
+                        // Condiments are included at no extra cost.
+                        Topping condiment = Menu.createCondiment(condimentName);
+
+                        platter.addTopping(condiment);
+
+                        System.out.println(condimentName + " added!");
+
+                    } else {
+                        System.out.println("\nInvalid selection. Try again.");
+                    }
+
+                } catch (NumberFormatException e) {
+                    System.out.println("\nPlease enter a valid number.");
+                }
+            }
+        }
+
+
 
         // Add the completed platter to the current order.
         currentOrder.addItem(platter);
