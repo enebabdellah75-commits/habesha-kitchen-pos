@@ -1,5 +1,4 @@
 
-
 package com.habeshakitchen;
 
 /**
@@ -25,17 +24,7 @@ public class InjeraPlatter extends Item {
      * @return base platter price
      */
     public double getBasePrice() {
-
-        // Determine the base price using the selected platter size.
-        switch (getSize()) {
-            case "Single":
-                return 3.50;
-            case "Combo":
-                return 7.50;
-            case "Family":
-                return 9.50;
-            default:
-                throw new IllegalArgumentException("Invalid platter size: " + getSize());
-        }
+        // Use Menu as the single source for platter pricing.
+        return Menu.getPlatterPrice(getSize());
     }
 }
