@@ -165,7 +165,10 @@ public class UserInterface {
                     break;
 
                 case "0":
-                    System.out.println("\nOrder cancelled.");
+                    // Delete the current order and return to the home screen.
+                    currentOrder = null;
+
+                    System.out.println("\nOrder cancelled. Returning to home screen.");
                     ordering = false;
                     break;
 
