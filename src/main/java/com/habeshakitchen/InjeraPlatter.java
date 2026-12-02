@@ -27,4 +27,13 @@ public class InjeraPlatter extends Item {
         // Use Menu as the single source for platter pricing.
         return Menu.getPlatterPrice(getSize());
     }
+    /**
+     * Calculates the total price of the platter.
+     *
+     * @return base price plus all selected topping costs
+     */
+    public double getPrice() {
+        // Add the platter base price and the total topping cost.
+        return getBasePrice() + getToppingsTotal();
+    }
 }
