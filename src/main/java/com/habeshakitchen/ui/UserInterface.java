@@ -309,6 +309,48 @@ public class UserInterface {
                 }
             }
         }
+        // Allow the customer to add included sides to the platter.
+        boolean addingIncludedSides = true;
+
+        while (addingIncludedSides) {
+
+            System.out.println("\n===== INCLUDED SIDES =====");
+
+            for (int i = 0; i < Menu.INCLUDED_SIDES.size(); i++) {
+                System.out.println((i + 1) + ") " + Menu.INCLUDED_SIDES.get(i));
+            }
+
+            System.out.println("0) Finish included sides");
+            System.out.print("Choose an included side: ");
+
+            String sideChoice = scanner.nextLine();
+
+            if (sideChoice.equals("0")) {
+                addingIncludedSides = false;
+                System.out.println("\nFinished selecting included sides.");
+            } else {
+                try {
+                    int sideIndex = Integer.parseInt(sideChoice) - 1;
+
+                    if (sideIndex >= 0 && sideIndex < Menu.INCLUDED_SIDES.size()) {
+
+                        String sideName = Menu.INCLUDED_SIDES.get(sideIndex);
+
+                        // Included sides are free regular toppings.
+                        Topping includedSide = Menu.createRegularTopping(sideName);
+
+                        platter.addTopping(includedSide);
+
+                        System.out.println(sideName + " added!");
+                    } else {
+                        System.out.println("\nInvalid selection. Try again.");
+                    }
+
+                } catch (NumberFormatException e) {
+                    System.out.println("\nPlease enter a valid number.");
+                }
+            }
+        }
 
         // Allow the customer to choose multiple condiments.
         boolean addingCondiments = true;
