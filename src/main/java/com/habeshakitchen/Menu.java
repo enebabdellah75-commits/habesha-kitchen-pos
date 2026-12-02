@@ -254,6 +254,19 @@ public class Menu {
         return new Topping(name, MEAT_CATEGORY, getExtraMeatPrice(size));
     }
 
+    /**
+     * Creates an extra premium topping based on the selected platter size.
+     *
+     * @param name name of the selected premium topping
+     * @param size selected platter size
+     * @return a Topping object with the extra premium topping price
+     */
+    public static Topping createExtraPremiumTopping(String name, String size) {
+        return new Topping(name, PREMIUM_CATEGORY, getExtraPremiumToppingPrice(size));
+    }
+
+
+
 
 
 }
