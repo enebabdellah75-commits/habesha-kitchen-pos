@@ -1,4 +1,5 @@
 
+
 package com.habeshakitchen.ui;
 
 import java.util.Scanner;
@@ -72,7 +73,7 @@ public class UserInterface {
 
             switch (choice) {
                 case "1":
-                    System.out.println("\nAdd Item selected.");
+                    displayAddItemScreen();
                     break;
 
                 case "2":
@@ -99,4 +100,43 @@ public class UserInterface {
         }
     }
 
+    /**
+     * Displays the screen for adding a customized Ethiopian platter.
+     */
+    public void displayAddItemScreen() {
+
+        System.out.println("\n===== ADD ITEM =====");
+
+        System.out.println("Choose a platter size:");
+        System.out.println("1) Single");
+        System.out.println("2) Combo");
+        System.out.println("3) Family");
+        System.out.println("0) Back to Order Menu");
+
+        System.out.print("Choose an option: ");
+
+        String choice = scanner.nextLine();
+
+        switch (choice) {
+            case "1":
+                System.out.println("\nSingle platter selected.");
+                break;
+
+            case "2":
+                System.out.println("\nCombo platter selected.");
+                break;
+
+            case "3":
+                System.out.println("\nFamily platter selected.");
+                break;
+
+            case "0":
+                System.out.println("\nReturning to order menu...");
+                break;
+
+            default:
+                System.out.println("\nInvalid option. Please choose 0 through 3.");
+                break;
+        }
+    }
 }
