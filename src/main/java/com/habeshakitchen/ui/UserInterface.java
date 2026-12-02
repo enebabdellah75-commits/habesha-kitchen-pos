@@ -3,6 +3,7 @@
 package com.habeshakitchen.ui;
 
 import java.util.Scanner;
+import com.habeshakitchen.Order;
 
 /**
  * Handles the customer-facing menus for Habesha Kitchen POS.
@@ -10,6 +11,8 @@ import java.util.Scanner;
 public class UserInterface {
 
     private Scanner scanner;
+    // Stores the customer's current order.
+    private Order currentOrder;
 
     /**
      * Creates the user interface and initializes keyboard input.
@@ -37,6 +40,7 @@ public class UserInterface {
             switch (choice) {
                 case "1":
                     System.out.println("\nStarting a new order...");
+                    currentOrder = new Order();
                     displayOrderScreen();
                     break;
 
