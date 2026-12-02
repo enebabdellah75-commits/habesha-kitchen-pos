@@ -688,6 +688,12 @@ public class UserInterface {
      */
     private void displayCheckoutScreen() {
 
+        // Check whether the order contains at least one item.
+        if (!currentOrder.canCheckout()) {
+            System.out.println("\nYour order is empty. Please add a platter, drink, or main side before checkout.");
+            return;
+        }
+
         System.out.println("\n========== CHECKOUT ==========");
 
         // Display all platters in the order.
