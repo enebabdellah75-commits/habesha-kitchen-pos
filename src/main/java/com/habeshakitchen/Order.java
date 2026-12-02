@@ -2,51 +2,44 @@
 package com.habeshakitchen;
 
 import java.util.ArrayList;
-import java.util.List;
 
 /**
- * Represents a customer's order at Habesha Kitchen.
- * An order can contain multiple food items, drinks, and sides.
+ * Stores all platters, drinks, and main sides
+ * belonging to a customer's order.
  */
 public class Order {
 
-    // Stores all food items added to the order.
-    private List<Item> items;
+    // Stores the platters in the order.
+    private ArrayList<Item> items;
 
-    // Stores all drinks added to the order.
-    private List<Drink> drinks;
+    // Stores the drinks in the order.
+    private ArrayList<Drink> drinks;
 
-    // Stores all main sides added to the order.
-    private List<Side> sides;
+    // Stores the main sides in the order.
+    private ArrayList<Side> sides;
 
+    // Keeps all order entries in the exact order they were added.
+    private ArrayList<Object> orderItems;
 
     /**
-     * Creates a new empty order.
+     * Creates an empty order and initializes all lists.
      */
     public Order() {
-        this.items = new ArrayList<>();
-        this.drinks = new ArrayList<>();
-        this.sides = new ArrayList<>();
+        items = new ArrayList<>();
+        drinks = new ArrayList<>();
+        sides = new ArrayList<>();
+        orderItems = new ArrayList<>();
     }
 
     /**
-     * Adds a food item to the order.
+     * Adds a platter to the order.
      *
-     * @param item food item to add
+     * @param item platter to add
      */
     public void addItem(Item item) {
         items.add(item);
+        orderItems.add(item);
     }
-
-    /**
-     * Returns a copy of all food items in the order.
-     *
-     * @return copy of the food items list
-     */
-    public List<Item> getItems() {
-        return new ArrayList<>(items);
-    }
-
 
     /**
      * Adds a drink to the order.
@@ -55,15 +48,63 @@ public class Order {
      */
     public void addDrink(Drink drink) {
         drinks.add(drink);
+        orderItems.add(drink);
     }
 
     /**
-     * Returns a copy of all drinks in the order.
+     * Adds a main side to the order.
      *
-     * @return copy of the drinks list
+     * @param side main side to add
      */
-    public List<Drink> getDrinks() {
+    public void addSide(Side side) {
+        sides.add(side);
+        orderItems.add(side);
+    }
+
+    /**
+     * Returns a copy of the platter list.
+     *
+     * @return list of platters
+     */
+    public ArrayList<Item> getItems() {
+        return new ArrayList<>(items);
+    }
+
+    /**
+     * Returns a copy of the drink list.
+     *
+     * @return list of drinks
+     */
+    public ArrayList<Drink> getDrinks() {
         return new ArrayList<>(drinks);
+    }
+
+    /**
+     * Returns a copy of the main side list.
+     *
+     * @return list of main sides
+     */
+    public ArrayList<Side> getSides() {
+        return new ArrayList<>(sides);
+    }
+
+    /**
+     * Returns all order entries in the order they were added.
+     *
+     * @return list containing platters, drinks, and main sides
+     */
+    public ArrayList<Object> getOrderItems() {
+        return new ArrayList<>(orderItems);
+    }
+
+    /**
+     * Removes a platter from the order.
+     *
+     * @param item platter to remove
+     */
+    public void removeItem(Item item) {
+        items.remove(item);
+        orderItems.remove(item);
     }
 
     /**
@@ -73,84 +114,56 @@ public class Order {
      */
     public void removeDrink(Drink drink) {
         drinks.remove(drink);
-    }
-
-
-
-    /**
-     * Removes a food item from the order.
-     *
-     * @param item food item to remove
-     */
-    public void removeItem(Item item) {
-        items.remove(item);
-    }
-
-
-    /**
-     * Adds a main side to the order.
-     *
-     * @param side side item to add
-     */
-    public void addSide(Side side) {
-        sides.add(side);
+        orderItems.remove(drink);
     }
 
     /**
-     * Returns a copy of all sides in the order.
+     * Removes a main side from the order.
      *
-     * @return copy of the sides list
-     */
-    public List<Side> getSides() {
-        return new ArrayList<>(sides);
-    }
-
-    /**
-     * Removes a side from the order.
-     *
-     * @param side side item to remove
+     * @param side main side to remove
      */
     public void removeSide(Side side) {
         sides.remove(side);
+        orderItems.remove(side);
     }
 
+    /**
+     * Removes all platters from the order.
+     */
+    public void clearItems() {
+        for (Item item : items) {
+            orderItems.remove(item);
+        }
+
+        items.clear();
+    }
 
     /**
      * Removes all drinks from the order.
      */
     public void clearDrinks() {
+        for (Drink drink : drinks) {
+            orderItems.remove(drink);
+        }
+
         drinks.clear();
     }
 
     /**
-     * Removes all sides from the order.
+     * Removes all main sides from the order.
      */
     public void clearSides() {
+        for (Side side : sides) {
+            orderItems.remove(side);
+        }
+
         sides.clear();
     }
 
     /**
-     * Removes all items, drinks, and sides from the order.
-     */
-    public void clearOrder() {
-        items.clear();
-        drinks.clear();
-        sides.clear();
-    }
-
-
-
-    /**
-     * Removes all food items from the order.
-     */
-    public void clearItems() {
-        items.clear();
-    }
-
-    /**
-     * Checks whether the order contains no items, drinks, or sides.
+     * Checks whether the order is empty.
      *
-     * @return true if all three lists are empty
+     * @return true if the order contains no platters, drinks, or sides
      */
     public boolean isEmpty() {
         return items.isEmpty()
@@ -159,44 +172,41 @@ public class Order {
     }
 
     /**
-     * Checks whether the order meets the requirements for checkout.
-     * An order must contain at least one platter, drink, or main side.
+     * Checks whether the order meets the checkout requirements.
      *
-     * @return true if the order contains at least one item, drink, or side
+     * @return true if the order contains at least one platter, drink, or side
      */
     public boolean canCheckout() {
         return !items.isEmpty()
                 || !drinks.isEmpty()
                 || !sides.isEmpty();
     }
-    
+
     /**
-     * Calculates the total cost of all items, drinks, and sides in the order.
+     * Calculates the total price of the complete order.
      *
      * @return total order price
      */
     public double getTotalPrice() {
-        double total = 0.00;
 
-        // Add the price of every food item.
+        double total = 0;
+
+        // Add the prices of all platters and their toppings.
         for (Item item : items) {
-            if (item instanceof InjeraPlatter) {
-                total += ((InjeraPlatter) item).getPrice();
-            }
+            total += Menu.getPlatterPrice(item.getSize());
+            total += item.getToppingsTotal();
         }
 
-        // Add the price of every drink.
+        // Add the prices of all drinks.
         for (Drink drink : drinks) {
             total += drink.getPrice();
         }
 
-        // Add the price of every main side.
+        // Add the prices of all main sides.
         for (Side side : sides) {
             total += side.getPrice();
         }
 
         return total;
     }
-
 }
-

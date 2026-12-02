@@ -59,8 +59,10 @@ public class UserInterface {
         }
     }
 
+
     /**
-     * Displays the order menu and its available options.
+     * Displays the current order and its available options.
+     * Items are displayed in the order they were added.
      */
     public void displayOrderScreen() {
 
@@ -69,6 +71,68 @@ public class UserInterface {
         while (ordering) {
 
             System.out.println("\n===== YOUR ORDER =====");
+
+            // Display the items currently in the order.
+            if (currentOrder.getOrderItems().isEmpty()) {
+
+                System.out.println("Your order is currently empty.");
+
+            } else {
+
+                int itemNumber = 1;
+
+                for (Object orderItem : currentOrder.getOrderItems()) {
+
+                    // Display platter information.
+                    if (orderItem instanceof Item) {
+
+                        Item item = (Item) orderItem;
+
+                        System.out.println("\n" + itemNumber + ") "
+                                + item.getPlatterType() + " - " + item.getSize());
+
+                        for (Topping topping : item.getToppings()) {
+                            System.out.println("   - " + topping.getName()
+                                    + " ($" + String.format("%.2f", topping.getTotalPrice()) + ")");
+                        }
+
+                        double platterPrice = Menu.getPlatterPrice(item.getSize())
+                                + item.getToppingsTotal();
+
+                        System.out.println("   Platter Total: $"
+                                + String.format("%.2f", platterPrice));
+
+                        // Display drink information.
+                    } else if (orderItem instanceof Drink) {
+
+                        Drink drink = (Drink) orderItem;
+
+                        System.out.println("\n" + itemNumber + ") Drink: "
+                                + drink.getName() + " - " + drink.getSize());
+
+                        System.out.println("   Price: $"
+                                + String.format("%.2f", drink.getPrice()));
+
+                        // Display main side information.
+                    } else if (orderItem instanceof Side) {
+
+                        Side side = (Side) orderItem;
+
+                        System.out.println("\n" + itemNumber + ") Main Side: "
+                                + side.getName() + " - " + side.getType());
+
+                        System.out.println("   Price: $"
+                                + String.format("%.2f", side.getPrice()));
+                    }
+
+                    itemNumber++;
+                }
+
+                System.out.println("\nOrder Total: $"
+                        + String.format("%.2f", currentOrder.getTotalPrice()));
+            }
+
+            System.out.println("\n===== ORDER MENU =====");
             System.out.println("1) Add Item");
             System.out.println("2) Add Drink");
             System.out.println("3) Add Main Side");
@@ -94,7 +158,7 @@ public class UserInterface {
                 case "4":
                     displayCheckoutScreen();
 
-                    // Return to the home screen if the order was cancelled.
+                    // Return to the home screen if checkout is completed or cancelled.
                     if (currentOrder == null) {
                         ordering = false;
                     }
