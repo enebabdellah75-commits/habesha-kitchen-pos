@@ -1,3 +1,4 @@
+
 package com.habeshakitchen.util;
 
 import com.habeshakitchen.Order;
@@ -15,14 +16,14 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 /**
- * Creates and saves customer receipts for Habesha Kitchen.
+ * Saves completed customer orders as receipt files.
  */
 public class ReceiptWriter {
 
     /**
-     * Saves the completed order in the receipts folder.
+     * Creates a receipt file containing the customer's order details.
      *
-     * @param order completed customer order
+     * @param order the completed customer order
      */
     public static void saveReceipt(Order order) {
 
@@ -40,92 +41,122 @@ public class ReceiptWriter {
         String timestamp = LocalDateTime.now().format(formatter);
 
         File receiptFile = new File(
-                receiptsFolder, timestamp + ".txt");
+                receiptsFolder, timestamp + ".txt"
+        );
 
+        // Write the receipt details to the file.
         try (BufferedWriter writer =
                      new BufferedWriter(new FileWriter(receiptFile))) {
 
-            writer.write("========== HABESHA KITCHEN ==========");
+            writer.write("================================");
             writer.newLine();
-            writer.write("Customer Receipt");
+            writer.write("        HABESHA KITCHEN");
             writer.newLine();
+            writer.write("          CUSTOMER RECEIPT");
+            writer.newLine();
+            writer.write("================================");
+            writer.newLine();
+
             writer.write("Date: " + LocalDateTime.now());
             writer.newLine();
-            writer.write("-------------------------------------");
             writer.newLine();
 
-            // Write all platters.
-            writer.write("\nPLATTERS");
-            writer.newLine();
-
+            // Write platter details.
             for (Item item : order.getItems()) {
 
-                writer.write("\nPlatter: " + item.getPlatterType());
+                writer.write("Platter: " + item.getPlatterType());
                 writer.newLine();
+
                 writer.write("Size: " + item.getSize());
                 writer.newLine();
+
+                // Include Firfir Style when selected.
+                if (item.isSpecialOption()) {
+                    writer.write("Special Option: Firfir Style");
+                    writer.newLine();
+                }
 
                 writer.write("Toppings:");
                 writer.newLine();
 
+                // List each topping and its quantity.
                 for (Topping topping : item.getToppings()) {
+
                     writer.write("- " + topping.getName()
-                            + " x" + topping.getQuantity());
+                            + " x" + topping.getQuantity()
+                            + " - $" + String.format("%.2f",
+                            topping.getTotalPrice()));
+
                     writer.newLine();
                 }
 
+                // Calculate the platter price.
                 double platterPrice =
                         Menu.getPlatterPrice(item.getSize())
                                 + item.getToppingsTotal();
 
-                writer.write(String.format(
-                        "Platter Price: $%.2f", platterPrice));
+                writer.write("Platter Total: $"
+                        + String.format("%.2f", platterPrice));
+
+                writer.newLine();
                 writer.newLine();
             }
 
-            // Write all drinks.
-            writer.write("\nDRINKS");
+            // Write drink details.
+            writer.write("DRINKS");
             writer.newLine();
 
             for (Drink drink : order.getDrinks()) {
-                writer.write(drink.getSize() + " " + drink.getName());
-                writer.newLine();
 
-                writer.write(String.format(
-                        "Price: $%.2f", drink.getPrice()));
+                writer.write("- " + drink.getName()
+                        + " (" + drink.getSize() + ") - $"
+                        + String.format("%.2f", drink.getPrice()));
+
                 writer.newLine();
             }
 
-            // Write all main sides.
-            writer.write("\nMAIN SIDES");
+            writer.newLine();
+
+            // Write main side details.
+            writer.write("MAIN SIDES");
             writer.newLine();
 
             for (Side side : order.getSides()) {
-                writer.write(side.getName() + " - " + side.getType());
-                writer.newLine();
 
-                writer.write(String.format(
-                        "Price: $%.2f", side.getPrice()));
+                writer.write("- " + side.getName()
+                        + " (" + side.getType() + ") - $"
+                        + String.format("%.2f", side.getPrice()));
+
                 writer.newLine();
             }
 
-            // Write the complete order total.
-            writer.write("-------------------------------------");
             writer.newLine();
 
-            writer.write(String.format(
-                    "TOTAL: $%.2f", order.getTotalPrice()));
+            // Write the final order total.
+            writer.write("--------------------------------");
             writer.newLine();
 
-            writer.write("========== THANK YOU! ==========");
-            writer.newLine();
+            writer.write("ORDER TOTAL: $"
+                    + String.format("%.2f", order.getTotalPrice()));
 
-            System.out.println("\nReceipt saved successfully!");
-            System.out.println("Location: " + receiptFile.getPath());
+            writer.newLine();
+            writer.write("================================");
+            writer.newLine();
+            writer.write("       Thank you for visiting!");
+            writer.newLine();
+            writer.write("================================");
+
+            System.out.println(
+                    "\nReceipt saved successfully: "
+                            + receiptFile.getPath()
+            );
 
         } catch (IOException e) {
-            System.out.println("\nUnable to save the receipt.");
-            System.out.println("Error: " + e.getMessage());
+
+            // Display an error if the receipt cannot be saved.
+            System.out.println(
+                    "Error saving receipt: " + e.getMessage()
+            );
         }
     }
 }
