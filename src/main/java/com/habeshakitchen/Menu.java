@@ -91,6 +91,29 @@ public class Menu {
     }
 
     /**
+     * Returns the drink price based on the selected size.
+     *
+     * @param size selected drink size
+     * @return drink price
+     */
+    public static double getDrinkPrice(String size) {
+
+        // Determine the drink price using the selected size.
+        switch (size) {
+            case "Small":
+                return 2.00;
+            case "Medium":
+                return 2.50;
+            case "Large":
+                return 3.00;
+            default:
+                throw new IllegalArgumentException(
+                        "Invalid drink size: " + size);
+        }
+    }
+
+
+    /**
      * Returns the meat price based on the selected platter size.
      *
      * @param size selected platter size

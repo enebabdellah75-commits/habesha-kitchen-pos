@@ -30,12 +30,13 @@ public class Order {
     }
 
     /**
-     * Returns all food items in the order.
+     * Returns a copy of all food items in the order.
+     * This prevents other classes from directly modifying the internal list.
      *
-     * @return list of food items
+     * @return a copy of the food items list
      */
     public List<Item> getItems() {
-        return items;
+        return new ArrayList<>(items);
     }
 
     /**
