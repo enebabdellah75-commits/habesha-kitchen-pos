@@ -352,6 +352,34 @@ public class UserInterface {
                 }
             }
         }
+        // Ask whether the customer wants Firfir Style.
+        System.out.println("\n===== SPECIAL CUSTOMIZATION =====");
+        System.out.println("1) Firfir Style");
+        System.out.println("0) Skip");
+        System.out.print("Choose an option: ");
+
+        String specialChoice = scanner.nextLine();
+
+        if (specialChoice.equals("1")) {
+
+            // Apply the free special customization.
+            platter.setSpecialOption(true);
+
+            System.out.println("\nFirfir Style selected!");
+
+        } else if (specialChoice.equals("0")) {
+
+            System.out.println("\nNo special customization selected.");
+
+        } else {
+
+            System.out.println("\nInvalid selection. Skipping special customization.");
+        }
+
+// Add the completed platter to the current order.
+        currentOrder.addItem(platter);
+
+        System.out.println("\n" + size + " " + platterType + " added to your order!");
 
 
 
