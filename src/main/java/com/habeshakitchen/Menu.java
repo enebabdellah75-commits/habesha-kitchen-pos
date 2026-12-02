@@ -112,6 +112,16 @@ public class Menu {
         }
     }
 
+
+    /**
+     * Returns the price of a main side.
+     *
+     * @return main side price
+     */
+    public static double getMainSidePrice() {
+        return 1.50;
+    }
+
     /**
      * Creates a drink using its name and selected size.
      *
