@@ -4,6 +4,8 @@ package com.habeshakitchen.ui;
 
 import java.util.Scanner;
 import com.habeshakitchen.Order;
+import com.habeshakitchen.InjeraPlatter;
+import com.habeshakitchen.Menu;
 
 /**
  * Handles the customer-facing menus for Habesha Kitchen POS.
@@ -121,26 +123,70 @@ public class UserInterface {
 
         String choice = scanner.nextLine();
 
+        String size;
+
         switch (choice) {
             case "1":
-                System.out.println("\nSingle platter selected.");
+                size = "Single";
                 break;
 
             case "2":
-                System.out.println("\nCombo platter selected.");
+                size = "Combo";
                 break;
 
             case "3":
-                System.out.println("\nFamily platter selected.");
+                size = "Family";
                 break;
 
             case "0":
                 System.out.println("\nReturning to order menu...");
-                break;
+                return;
 
             default:
                 System.out.println("\nInvalid option. Please choose 0 through 3.");
-                break;
+                return;
         }
+
+        System.out.println("\nChoose a platter base:");
+        System.out.println("1) Teff Injera");
+        System.out.println("2) Mixed Injera");
+        System.out.println("3) Barley Injera");
+        System.out.println("4) Rice Bowl");
+
+        System.out.print("Choose an option: ");
+
+        String baseChoice = scanner.nextLine();
+
+        String platterType;
+
+        switch (baseChoice) {
+            case "1":
+                platterType = "Teff Injera";
+                break;
+
+            case "2":
+                platterType = "Mixed Injera";
+                break;
+
+            case "3":
+                platterType = "Barley Injera";
+                break;
+
+            case "4":
+                platterType = "Rice Bowl";
+                break;
+
+            default:
+                System.out.println("\nInvalid platter base.");
+                return;
+        }
+
+        // Create the platter using the existing Menu class.
+        InjeraPlatter platter = Menu.createPlatter(size, platterType);
+
+        // Add the platter to the current order.
+        currentOrder.addItem(platter);
+
+        System.out.println("\n" + size + " " + platterType + " added to your order!");
     }
 }
