@@ -262,6 +262,52 @@ public class UserInterface {
             }
         }
 
+// Allow the customer to choose multiple regular toppings.
+        boolean addingRegularToppings = true;
+
+        while (addingRegularToppings) {
+
+            System.out.println("\n===== REGULAR TOPPINGS =====");
+
+            for (int i = 0; i < Menu.REGULAR_TOPPINGS.size(); i++) {
+                System.out.println((i + 1) + ") " + Menu.REGULAR_TOPPINGS.get(i));
+            }
+
+            System.out.println("0) Finish topping selection");
+            System.out.print("Choose a topping: ");
+
+            String regularChoice = scanner.nextLine();
+
+            if (regularChoice.equals("0")) {
+                addingRegularToppings = false;
+                System.out.println("\nFinished selecting regular toppings.");
+            } else {
+                try {
+                    int toppingIndex = Integer.parseInt(regularChoice) - 1;
+
+                    if (toppingIndex >= 0
+                            && toppingIndex < Menu.REGULAR_TOPPINGS.size()) {
+
+                        String toppingName = Menu.REGULAR_TOPPINGS.get(toppingIndex);
+
+                        // Regular toppings are included at no extra cost.
+                        Topping regularTopping =
+                                Menu.createRegularTopping(toppingName);
+
+                        platter.addTopping(regularTopping);
+
+                        System.out.println(toppingName + " added!");
+
+                    } else {
+                        System.out.println("\nInvalid selection. Try again.");
+                    }
+
+                } catch (NumberFormatException e) {
+                    System.out.println("\nPlease enter a valid number.");
+                }
+            }
+        }
+
 
         // Add the completed platter to the current order.
         currentOrder.addItem(platter);
