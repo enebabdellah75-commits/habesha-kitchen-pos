@@ -1,5 +1,6 @@
 
 
+
 package com.habeshakitchen.ui;
 
 import java.util.Scanner;
@@ -14,6 +15,7 @@ import com.habeshakitchen.Topping;
 public class UserInterface {
 
     private Scanner scanner;
+
     // Stores the customer's current order.
     private Order currentOrder;
 
@@ -223,7 +225,7 @@ public class UserInterface {
             }
         }
 
-// Display available premium toppings.
+        // Display available premium toppings.
         System.out.println("\nChoose a premium topping:");
 
         for (int i = 0; i < Menu.PREMIUM_TOPPINGS.size(); i++) {
@@ -262,7 +264,7 @@ public class UserInterface {
             }
         }
 
-// Allow the customer to choose multiple regular toppings.
+        // Allow the customer to choose multiple regular toppings.
         boolean addingRegularToppings = true;
 
         while (addingRegularToppings) {
@@ -308,7 +310,7 @@ public class UserInterface {
             }
         }
 
-// Allow the customer to choose multiple condiments.
+        // Allow the customer to choose multiple condiments.
         boolean addingCondiments = true;
 
         while (addingCondiments) {
@@ -353,112 +355,50 @@ public class UserInterface {
             }
         }
 
+        // Allow the customer to add multiple extra meat portions.
+        boolean addingExtraMeat = true;
 
-// Ask whether the customer wants an extra meat portion.
-        System.out.println("\n===== EXTRA MEAT =====");
-        System.out.println("1) Add extra portion of selected meat");
-        System.out.println("0) Skip extra meat");
-        System.out.print("Choose an option: ");
+        while (addingExtraMeat) {
 
-        String extraMeatChoice = scanner.nextLine();
-
-        if (extraMeatChoice.equals("1")) {
-
-            System.out.println("\nChoose the meat for the extra portion:");
+            System.out.println("\n===== EXTRA MEAT =====");
 
             for (int i = 0; i < Menu.MEATS.size(); i++) {
                 System.out.println((i + 1) + ") " + Menu.MEATS.get(i));
             }
 
-            System.out.print("Choose a meat: ");
+            System.out.println("0) Finish extra meat selection");
+            System.out.print("Choose an extra meat: ");
 
-            String extraMeatSelection = scanner.nextLine();
+            String extraMeatChoice = scanner.nextLine();
 
-            try {
-                int meatIndex = Integer.parseInt(extraMeatSelection) - 1;
+            if (extraMeatChoice.equals("0")) {
+                addingExtraMeat = false;
+                System.out.println("\nFinished selecting extra meat.");
+            } else {
+                try {
+                    int meatIndex = Integer.parseInt(extraMeatChoice) - 1;
 
-                if (meatIndex >= 0 && meatIndex < Menu.MEATS.size()) {
+                    if (meatIndex >= 0 && meatIndex < Menu.MEATS.size()) {
 
-                    String meatName = Menu.MEATS.get(meatIndex);
+                        String meatName = Menu.MEATS.get(meatIndex);
 
-                    // Calculate the extra meat price using the platter size.
-                    Topping extraMeat =
-                            Menu.createExtraMeatTopping(meatName, size);
+                        // Create the extra meat topping using the platter size.
+                        Topping extraMeat =
+                                Menu.createExtraMeatTopping(meatName, size);
 
-                    platter.addTopping(extraMeat);
+                        platter.addTopping(extraMeat);
 
-                    System.out.println(meatName + " extra portion added!");
+                        System.out.println(meatName + " extra portion added!");
 
-                } else {
-                    System.out.println("\nInvalid meat selection.");
+                    } else {
+                        System.out.println("\nInvalid selection. Try again.");
+                    }
+
+                } catch (NumberFormatException e) {
+                    System.out.println("\nPlease enter a valid number.");
                 }
-
-            } catch (NumberFormatException e) {
-                System.out.println("\nPlease enter a valid number.");
             }
-
-        } else if (extraMeatChoice.equals("0")) {
-
-            System.out.println("\nNo extra meat selected.");
-
-        } else {
-
-            System.out.println("\nInvalid option. Skipping extra meat.");
         }
-
-
-// Ask whether the customer wants an extra meat portion.
-        System.out.println("\n===== EXTRA MEAT =====");
-        System.out.println("1) Add extra portion of selected meat");
-        System.out.println("0) Skip extra meat");
-        System.out.print("Choose an option: ");
-
-        String extraMeatChoice = scanner.nextLine();
-
-        if (extraMeatChoice.equals("1")) {
-
-            System.out.println("\nChoose the meat for the extra portion:");
-
-            for (int i = 0; i < Menu.MEATS.size(); i++) {
-                System.out.println((i + 1) + ") " + Menu.MEATS.get(i));
-            }
-
-            System.out.print("Choose a meat: ");
-
-            String extraMeatSelection = scanner.nextLine();
-
-            try {
-                int meatIndex = Integer.parseInt(extraMeatSelection) - 1;
-
-                if (meatIndex >= 0 && meatIndex < Menu.MEATS.size()) {
-
-                    String meatName = Menu.MEATS.get(meatIndex);
-
-                    // Calculate the extra meat price using the platter size.
-                    Topping extraMeat =
-                            Menu.createExtraMeatTopping(meatName, size);
-
-                    platter.addTopping(extraMeat);
-
-                    System.out.println(meatName + " extra portion added!");
-
-                } else {
-                    System.out.println("\nInvalid meat selection.");
-                }
-
-            } catch (NumberFormatException e) {
-                System.out.println("\nPlease enter a valid number.");
-            }
-
-        } else if (extraMeatChoice.equals("0")) {
-
-            System.out.println("\nNo extra meat selected.");
-
-        } else {
-
-            System.out.println("\nInvalid option. Skipping extra meat.");
-        }
-
 
         // Ask whether the customer wants Firfir Style.
         System.out.println("\n===== SPECIAL CUSTOMIZATION =====");
@@ -483,13 +423,6 @@ public class UserInterface {
 
             System.out.println("\nInvalid selection. Skipping special customization.");
         }
-
-       // Add the completed platter to the current order.
-        currentOrder.addItem(platter);
-
-        System.out.println("\n" + size + " " + platterType + " added to your order!");
-
-
 
         // Add the completed platter to the current order.
         currentOrder.addItem(platter);
