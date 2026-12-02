@@ -4,6 +4,7 @@ import java.util.Scanner;
 import com.habeshakitchen.Side;
 import com.habeshakitchen.*;
 import com.habeshakitchen.Item;
+import com.habeshakitchen.util.ReceiptWriter;
 
 
 /**
@@ -670,6 +671,7 @@ public class UserInterface {
         System.out.printf("TOTAL: $%.2f%n", currentOrder.getTotalPrice());
         System.out.println("==============================");
 
+// Ask the customer to confirm or cancel the order.
         System.out.println("\n1) Confirm Order");
         System.out.println("0) Cancel Order");
         System.out.print("Choose an option: ");
@@ -677,14 +679,26 @@ public class UserInterface {
         String choice = scanner.nextLine();
 
         if (choice.equals("1")) {
-            System.out.println("\nOrder confirmed.");
-            // Receipt creation will be added in the next step.
-        } else if (choice.equals("0")) {
+
+            // Save the completed order as a receipt.
+            ReceiptWriter.saveReceipt(currentOrder);
+
+            // Clear the completed order.
             currentOrder = null;
+
+            System.out.println("\nThank you for ordering at Habesha Kitchen!");
+
+        } else if (choice.equals("0")) {
+
+            // Cancel the current order.
+            currentOrder = null;
+
             System.out.println("\nOrder cancelled. Returning home.");
+
         } else {
+
+            // Handle an invalid selection.
             System.out.println("\nInvalid selection. Returning to order screen.");
         }
     }
-
 }
