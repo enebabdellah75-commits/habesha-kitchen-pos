@@ -223,7 +223,47 @@ public class UserInterface {
             }
         }
 
-      // Add the completed platter to the current order.
+// Display available premium toppings.
+        System.out.println("\nChoose a premium topping:");
+
+        for (int i = 0; i < Menu.PREMIUM_TOPPINGS.size(); i++) {
+            System.out.println((i + 1) + ") " + Menu.PREMIUM_TOPPINGS.get(i));
+        }
+
+        System.out.println("0) Skip premium topping");
+        System.out.print("Choose an option: ");
+
+        String premiumChoice = scanner.nextLine();
+
+        if (!premiumChoice.equals("0")) {
+
+            try {
+                int premiumIndex = Integer.parseInt(premiumChoice) - 1;
+
+                if (premiumIndex >= 0
+                        && premiumIndex < Menu.PREMIUM_TOPPINGS.size()) {
+
+                    String premiumName = Menu.PREMIUM_TOPPINGS.get(premiumIndex);
+
+                    // Create the premium topping using the selected platter size.
+                    Topping premium = Menu.createPremiumTopping(premiumName, size);
+
+                    // Add the premium topping to the platter.
+                    platter.addTopping(premium);
+
+                } else {
+                    System.out.println("\nInvalid premium topping selection.");
+                    return;
+                }
+
+            } catch (NumberFormatException e) {
+                System.out.println("\nPlease enter a valid number.");
+                return;
+            }
+        }
+
+
+        // Add the completed platter to the current order.
         currentOrder.addItem(platter);
 
         System.out.println("\n" + size + " " + platterType + " added to your order!");
