@@ -50,9 +50,14 @@ public abstract class Item {
         return platterType;
     }
 
-    // Returns the toppings selected for this item.
+    /**
+     * Returns a copy of the toppings selected for this item.
+     * This prevents other classes from directly changing the internal list.
+     *
+     * @return a copy of the topping list
+     */
     public List<Topping> getToppings() {
-        return toppings;
+        return new ArrayList<>(toppings);
     }
 
     // Adds a topping to the selected item.
