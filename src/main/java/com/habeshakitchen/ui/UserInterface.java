@@ -4,10 +4,8 @@
 package com.habeshakitchen.ui;
 
 import java.util.Scanner;
-import com.habeshakitchen.Order;
-import com.habeshakitchen.InjeraPlatter;
-import com.habeshakitchen.Menu;
-import com.habeshakitchen.Topping;
+
+import com.habeshakitchen.*;
 
 /**
  * Handles the customer-facing menus for Habesha Kitchen POS.
@@ -86,7 +84,7 @@ public class UserInterface {
                     break;
 
                 case "2":
-                    System.out.println("\nAdd Drink selected.");
+                    displayAddDrinkScreen();
                     break;
 
                 case "3":
@@ -518,5 +516,62 @@ public class UserInterface {
         currentOrder.addItem(platter);
 
         System.out.println("\n" + size + " " + platterType + " added to your order!");
+    }
+
+    /**
+     * Displays the screen for adding a drink to the current order.
+     * The customer selects a drink flavor and size.
+     */
+    private void displayAddDrinkScreen() {
+
+        System.out.println("\n===== ADD DRINK =====");
+
+        // Display available drink flavors.
+        for (int i = 0; i < Menu.DRINKS.size(); i++) {
+            System.out.println((i + 1) + ") " + Menu.DRINKS.get(i));
+        }
+
+        System.out.print("Choose a drink: ");
+        String drinkChoice = scanner.nextLine();
+
+        try {
+            int drinkIndex = Integer.parseInt(drinkChoice) - 1;
+
+            if (drinkIndex < 0 || drinkIndex >= Menu.DRINKS.size()) {
+                System.out.println("\nInvalid drink selection.");
+                return;
+            }
+
+            String drinkName = Menu.DRINKS.get(drinkIndex);
+
+            // Display available drink sizes.
+            System.out.println("\n===== DRINK SIZE =====");
+
+            for (int i = 0; i < Menu.DRINK_SIZES.size(); i++) {
+                System.out.println((i + 1) + ") " + Menu.DRINK_SIZES.get(i));
+            }
+
+            System.out.print("Choose a size: ");
+            String sizeChoice = scanner.nextLine();
+
+            int sizeIndex = Integer.parseInt(sizeChoice) - 1;
+
+            if (sizeIndex < 0 || sizeIndex >= Menu.DRINK_SIZES.size()) {
+                System.out.println("\nInvalid size selection.");
+                return;
+            }
+
+            String drinkSize = Menu.DRINK_SIZES.get(sizeIndex);
+
+            // Create the drink and add it to the current order.
+            Drink drink = Menu.createDrink(drinkName, drinkSize);
+            currentOrder.addDrink(drink);
+
+            System.out.println("\n" + drinkSize + " " + drinkName + " added!");
+            System.out.printf("Price: $%.2f%n", drink.getPrice());
+
+        } catch (NumberFormatException e) {
+            System.out.println("\nPlease enter a valid number.");
+        }
     }
 }
