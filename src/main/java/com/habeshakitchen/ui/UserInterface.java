@@ -6,6 +6,7 @@ import java.util.Scanner;
 import com.habeshakitchen.Order;
 import com.habeshakitchen.InjeraPlatter;
 import com.habeshakitchen.Menu;
+import com.habeshakitchen.Topping;
 
 /**
  * Handles the customer-facing menus for Habesha Kitchen POS.
@@ -184,7 +185,45 @@ public class UserInterface {
         // Create the platter using the existing Menu class.
         InjeraPlatter platter = Menu.createPlatter(size, platterType);
 
-        // Add the platter to the current order.
+        // Display available meat options.
+        System.out.println("\nChoose a meat:");
+
+        for (int i = 0; i < Menu.MEATS.size(); i++) {
+            System.out.println((i + 1) + ") " + Menu.MEATS.get(i));
+        }
+
+        System.out.println("0) Skip meat");
+        System.out.print("Choose an option: ");
+
+        String meatChoice = scanner.nextLine();
+
+        if (!meatChoice.equals("0")) {
+
+            try {
+                int meatIndex = Integer.parseInt(meatChoice) - 1;
+
+                if (meatIndex >= 0 && meatIndex < Menu.MEATS.size()) {
+
+                    String meatName = Menu.MEATS.get(meatIndex);
+
+                    // Create the meat topping using the selected platter size.
+                    Topping meat = Menu.createMeatTopping(meatName, size);
+
+                    // Add the meat to the platter.
+                    platter.addTopping(meat);
+
+                } else {
+                    System.out.println("\nInvalid meat selection.");
+                    return;
+                }
+
+            } catch (NumberFormatException e) {
+                System.out.println("\nPlease enter a valid number.");
+                return;
+            }
+        }
+
+      // Add the completed platter to the current order.
         currentOrder.addItem(platter);
 
         System.out.println("\n" + size + " " + platterType + " added to your order!");
