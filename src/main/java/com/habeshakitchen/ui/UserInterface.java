@@ -1,9 +1,8 @@
 package com.habeshakitchen.ui;
 
 import java.util.Scanner;
-import com.habeshakitchen.Side;
-import com.habeshakitchen.*;
-import com.habeshakitchen.Item;
+import com.habeshakitchen.model.Side;
+import com.habeshakitchen.model.*;
 import com.habeshakitchen.util.ReceiptWriter;
 
 
