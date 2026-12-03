@@ -1,4 +1,4 @@
-package com.habeshakitchen;
+package com.habeshakitchen.model;
 
 /**
  * Represents a topping selected for an Injera platter.

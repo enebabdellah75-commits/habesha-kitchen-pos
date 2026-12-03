@@ -1,5 +1,5 @@
 
-package com.habeshakitchen;
+package com.habeshakitchen.model;
 
 /**
  * Represents a drink ordered at Habesha Kitchen.

@@ -1,5 +1,5 @@
 
-package com.habeshakitchen;
+package com.habeshakitchen.model;
 
 /**
  * Represents an additional side item ordered at Habesha Kitchen.

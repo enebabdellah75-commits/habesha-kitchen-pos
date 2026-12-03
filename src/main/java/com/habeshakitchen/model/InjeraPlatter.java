@@ -1,4 +1,4 @@
-package com.habeshakitchen;
+package com.habeshakitchen.model;
 
 /**
  * Represents a customizable Injera platter sold at Habesha Kitchen.

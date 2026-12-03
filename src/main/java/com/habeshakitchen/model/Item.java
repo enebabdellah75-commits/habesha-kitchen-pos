@@ -1,5 +1,5 @@
 
-package com.habeshakitchen;
+package com.habeshakitchen.model;
 
 import java.util.ArrayList;
 import java.util.List;

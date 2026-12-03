@@ -1,12 +1,11 @@
 
 package com.habeshakitchen.util;
 
-import com.habeshakitchen.Order;
-import com.habeshakitchen.Item;
-import com.habeshakitchen.Drink;
-import com.habeshakitchen.Side;
-import com.habeshakitchen.Topping;
-import com.habeshakitchen.Menu;
+import com.habeshakitchen.model.Order;
+import com.habeshakitchen.model.Item;
+import com.habeshakitchen.model.Drink;
+import com.habeshakitchen.model.Side;
+import com.habeshakitchen.model.Topping;
 
 import java.io.BufferedWriter;
 import java.io.File;

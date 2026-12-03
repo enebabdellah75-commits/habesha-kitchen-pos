@@ -1,4 +1,4 @@
-package com.habeshakitchen;
+package com.habeshakitchen.model;
 
 import java.util.List;
 
