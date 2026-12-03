@@ -38,7 +38,11 @@ public class ReceiptWriter {
         DateTimeFormatter formatter =
                 DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss");
 
-        String timestamp = LocalDateTime.now().format(formatter);
+        // Capture the current date and time once for this receipt.
+        LocalDateTime receiptDateTime = LocalDateTime.now();
+
+// Format the timestamp for the receipt filename.
+        String timestamp = receiptDateTime.format(formatter);
 
         File receiptFile = new File(
                 receiptsFolder, timestamp + ".txt"
@@ -57,7 +61,7 @@ public class ReceiptWriter {
             writer.write("================================");
             writer.newLine();
 
-            writer.write("Date: " + LocalDateTime.now());
+            writer.write("Date: " + receiptDateTime);
             writer.newLine();
             writer.newLine();
 
