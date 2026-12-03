@@ -336,7 +336,7 @@ public class Menu {
      * @return a Topping object with the extra meat price
      */
     public static Topping createExtraMeatTopping(String name, String size) {
-        return new Topping(name, MEAT_CATEGORY, getExtraMeatPrice(size));
+        return new Topping("Extra " + name, MEAT_CATEGORY, getExtraMeatPrice(size));
     }
 
     /**
@@ -347,7 +347,7 @@ public class Menu {
      * @return a Topping object with the extra premium topping price
      */
     public static Topping createExtraPremiumTopping(String name, String size) {
-        return new Topping(name, PREMIUM_CATEGORY, getExtraPremiumToppingPrice(size));
+        return new Topping("Extra " + name, PREMIUM_CATEGORY, getExtraPremiumToppingPrice(size));
     }
 
 
