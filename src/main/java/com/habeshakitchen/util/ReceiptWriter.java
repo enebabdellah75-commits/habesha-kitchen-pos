@@ -90,10 +90,8 @@ public class ReceiptWriter {
                     writer.newLine();
                 }
 
-                // Calculate the platter price.
-                double platterPrice =
-                        Menu.getPlatterPrice(item.getSize())
-                                + item.getToppingsTotal();
+                // Get the total price of the platter.
+                double platterPrice = item.getPrice();
 
                 writer.write("Platter Total: $"
                         + String.format("%.2f", platterPrice));

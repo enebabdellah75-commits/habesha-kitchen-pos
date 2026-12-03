@@ -191,10 +191,9 @@ public class Order {
 
         double total = 0;
 
-        // Add the prices of all platters and their toppings.
+        // Add the total price of each food item.
         for (Item item : items) {
-            total += Menu.getPlatterPrice(item.getSize());
-            total += item.getToppingsTotal();
+            total += item.getPrice();
         }
 
         // Add the prices of all drinks.

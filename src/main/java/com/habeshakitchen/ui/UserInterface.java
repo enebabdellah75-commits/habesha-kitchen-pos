@@ -96,8 +96,8 @@ public class UserInterface {
                                     + " ($" + String.format("%.2f", topping.getTotalPrice()) + ")");
                         }
 
-                        double platterPrice = Menu.getPlatterPrice(item.getSize())
-                                + item.getToppingsTotal();
+                        // Get the total price of the platter.
+                        double platterPrice = item.getPrice();
 
                         System.out.println("   Platter Total: $"
                                 + String.format("%.2f", platterPrice));
@@ -719,8 +719,8 @@ public class UserInterface {
                         + " x" + topping.getQuantity());
             }
 
-            System.out.printf("Platter Price: $%.2f%n",
-                    Menu.getPlatterPrice(item.getSize()) + item.getToppingsTotal());
+            // Display the total price of the platter.
+            System.out.printf("Platter Price: $%.2f%n", item.getPrice());
         }
 
         // Display all drinks in the order.

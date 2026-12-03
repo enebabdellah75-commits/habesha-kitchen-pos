@@ -31,6 +31,7 @@ public class InjeraPlatter extends Item {
      *
      * @return base price plus all selected topping costs
      */
+    @Override
     public double getPrice() {
         // Add the platter base price and the total topping cost.
         return getBasePrice() + getToppingsTotal();

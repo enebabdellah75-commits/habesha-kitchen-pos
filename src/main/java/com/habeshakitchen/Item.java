@@ -94,5 +94,12 @@ public abstract class Item {
         this.specialOption = specialOption;
     }
 
+    /**
+     * Gets the total price of the food item.
+     *
+     * @return total price of the item
+     */
+    public abstract double getPrice();
+
 
 }
