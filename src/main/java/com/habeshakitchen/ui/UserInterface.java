@@ -257,6 +257,11 @@ public class UserInterface {
         // Create the platter using the existing Menu class.
         InjeraPlatter platter = Menu.createPlatter(size, platterType);
 
+        // Track whether the customer selected meat.
+
+        boolean hasSelectedMeat = false;
+        boolean hasSelectedPremium = false;
+
         // Display available meat options.
         System.out.println("\nChoose a meat:");
 
@@ -283,6 +288,8 @@ public class UserInterface {
 
                     // Add the meat to the platter.
                     platter.addTopping(meat);
+
+                    hasSelectedMeat = true;
 
                 } else {
                     System.out.println("\nInvalid meat selection.");
@@ -322,6 +329,8 @@ public class UserInterface {
 
                     // Add the premium topping to the platter.
                     platter.addTopping(premium);
+
+                    hasSelectedPremium = true;
 
                 } else {
                     System.out.println("\nInvalid premium topping selection.");
@@ -467,96 +476,111 @@ public class UserInterface {
             }
         }
 
-        // Allow the customer to add multiple extra meat portions.
-        boolean addingExtraMeat = true;
+        // Allow extra meat and premium portions only when a base
+        // meat or premium topping was selected.
 
-        while (addingExtraMeat) {
+        if (hasSelectedMeat || hasSelectedPremium) {
 
-            System.out.println("\n===== EXTRA MEAT =====");
+            // Allow the customer to add multiple extra meat portions
+            // only if a regular meat was selected.
+            if (hasSelectedMeat) {
 
-            for (int i = 0; i < Menu.MEATS.size(); i++) {
-                System.out.println((i + 1) + ") " + Menu.MEATS.get(i));
-            }
+                boolean addingExtraMeat = true;
 
-            System.out.println("0) Finish extra meat selection");
-            System.out.print("Choose an extra meat: ");
+                while (addingExtraMeat) {
 
-            String extraMeatChoice = scanner.nextLine();
+                    System.out.println("\n===== EXTRA MEAT =====");
 
-            if (extraMeatChoice.equals("0")) {
-                addingExtraMeat = false;
-                System.out.println("\nFinished selecting extra meat.");
-            } else {
-                try {
-                    int meatIndex = Integer.parseInt(extraMeatChoice) - 1;
-
-                    if (meatIndex >= 0 && meatIndex < Menu.MEATS.size()) {
-
-                        String meatName = Menu.MEATS.get(meatIndex);
-
-                        // Create the extra meat topping using the platter size.
-                        Topping extraMeat =
-                                Menu.createExtraMeatTopping(meatName, size);
-
-                        platter.addTopping(extraMeat);
-
-                        System.out.println(meatName + " extra portion added!");
-
-                    } else {
-                        System.out.println("\nInvalid selection. Try again.");
+                    for (int i = 0; i < Menu.MEATS.size(); i++) {
+                        System.out.println((i + 1) + ") " + Menu.MEATS.get(i));
                     }
 
-                } catch (NumberFormatException e) {
-                    System.out.println("\nPlease enter a valid number.");
+                    System.out.println("0) Finish extra meat selection");
+                    System.out.print("Choose an extra meat: ");
+
+                    String extraMeatChoice = scanner.nextLine();
+
+                    if (extraMeatChoice.equals("0")) {
+                        addingExtraMeat = false;
+                        System.out.println("\nFinished selecting extra meat.");
+                    } else {
+                        try {
+                            int meatIndex = Integer.parseInt(extraMeatChoice) - 1;
+
+                            if (meatIndex >= 0 && meatIndex < Menu.MEATS.size()) {
+
+                                String meatName = Menu.MEATS.get(meatIndex);
+
+                                // Create and add the extra meat portion.
+                                Topping extraMeat =
+                                        Menu.createExtraMeatTopping(meatName, size);
+
+                                platter.addTopping(extraMeat);
+
+                                System.out.println(meatName + " extra portion added!");
+
+                            } else {
+                                System.out.println("\nInvalid selection. Try again.");
+                            }
+
+                        } catch (NumberFormatException e) {
+                            System.out.println("\nPlease enter a valid number.");
+                        }
+                    }
                 }
             }
-        }
 
+            // Allow the customer to add multiple extra premium portions
+            // only if a premium topping was selected.
 
-        // Allow the customer to add multiple extra premium toppings.
-        boolean addingExtraPremium = true;
+            if (hasSelectedPremium) {
 
-        while (addingExtraPremium) {
+                boolean addingExtraPremium = true;
 
-            System.out.println("\n===== EXTRA PREMIUM TOPPINGS =====");
+                while (addingExtraPremium) {
 
-            for (int i = 0; i < Menu.PREMIUM_TOPPINGS.size(); i++) {
-                System.out.println((i + 1) + ") " + Menu.PREMIUM_TOPPINGS.get(i));
-            }
+                    System.out.println("\n===== EXTRA PREMIUM TOPPINGS =====");
 
-            System.out.println("0) Finish extra premium toppings");
-            System.out.print("Choose an extra premium topping: ");
-
-            String extraPremiumChoice = scanner.nextLine();
-
-            if (extraPremiumChoice.equals("0")) {
-                addingExtraPremium = false;
-                System.out.println("\nFinished selecting extra premium toppings.");
-            } else {
-                try {
-                    int premiumIndex = Integer.parseInt(extraPremiumChoice) - 1;
-
-                    if (premiumIndex >= 0
-                            && premiumIndex < Menu.PREMIUM_TOPPINGS.size()) {
-
-                        String premiumName = Menu.PREMIUM_TOPPINGS.get(premiumIndex);
-
-                        // Create the extra premium topping using the platter size.
-                        Topping extraPremium =
-                                Menu.createExtraPremiumTopping(premiumName, size);
-
-                        platter.addTopping(extraPremium);
-
-                        System.out.println(premiumName + " extra portion added!");
-
-                    } else {
-                        System.out.println("\nInvalid selection. Try again.");
+                    for (int i = 0; i < Menu.PREMIUM_TOPPINGS.size(); i++) {
+                        System.out.println((i + 1) + ") " + Menu.PREMIUM_TOPPINGS.get(i));
                     }
 
-                } catch (NumberFormatException e) {
-                    System.out.println("\nPlease enter a valid number.");
+                    System.out.println("0) Finish extra premium toppings");
+                    System.out.print("Choose an extra premium topping: ");
+
+                    String extraPremiumChoice = scanner.nextLine();
+
+                    if (extraPremiumChoice.equals("0")) {
+                        addingExtraPremium = false;
+                        System.out.println("\nFinished selecting extra premium toppings.");
+                    } else {
+                        try {
+                            int premiumIndex = Integer.parseInt(extraPremiumChoice) - 1;
+
+                            if (premiumIndex >= 0
+                                    && premiumIndex < Menu.PREMIUM_TOPPINGS.size()) {
+
+                                String premiumName = Menu.PREMIUM_TOPPINGS.get(premiumIndex);
+
+                                // Create and add the extra premium portion.
+                                Topping extraPremium =
+                                        Menu.createExtraPremiumTopping(premiumName, size);
+
+                                platter.addTopping(extraPremium);
+
+                                System.out.println(premiumName + " extra portion added!");
+
+                            } else {
+                                System.out.println("\nInvalid selection. Try again.");
+                            }
+
+                        } catch (NumberFormatException e) {
+                            System.out.println("\nPlease enter a valid number.");
+                        }
+                    }
                 }
             }
+
         }
 
 
