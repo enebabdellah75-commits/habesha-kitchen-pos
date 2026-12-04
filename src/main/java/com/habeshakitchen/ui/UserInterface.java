@@ -1,6 +1,7 @@
 package com.habeshakitchen.ui;
 
 import java.util.Scanner;
+import java.util.List;
 import com.habeshakitchen.model.Side;
 import com.habeshakitchen.model.*;
 import com.habeshakitchen.util.ReceiptWriter;
@@ -87,8 +88,8 @@ public class UserInterface {
 
                         Item item = (Item) orderItem;
 
-                        System.out.println("\n" + itemNumber + ") "
-                                + item.getPlatterType() + " - " + item.getSize());
+                        System.out.println("\n" + itemNumber + ") " + item.getName()
+                                + " (" + item.getPlatterType() + ") - " + item.getSize());
 
                         for (Topping topping : item.getToppings()) {
                             System.out.println("   - " + topping.getName()
@@ -286,10 +287,60 @@ public class UserInterface {
 
 
 
-        // Track whether the customer selected meat.
+        // Signature platters: let the customer remove default toppings.
+        if (!platterChoice.equals("1")) {
 
+            boolean removingToppings = true;
+
+            while (removingToppings) {
+
+                List<Topping> currentToppings = platter.getToppings();
+
+                System.out.println("\n===== REMOVE TOPPINGS =====");
+
+                for (int i = 0; i < currentToppings.size(); i++) {
+                    System.out.println((i + 1) + ") " + currentToppings.get(i).getName());
+                }
+
+                System.out.println("0) Keep these toppings");
+                System.out.print("Choose a topping to remove: ");
+
+                String removeChoice = scanner.nextLine();
+
+                if (removeChoice.equals("0")) {
+                    removingToppings = false;
+                } else {
+                    try {
+                        int removeIndex = Integer.parseInt(removeChoice) - 1;
+
+                        if (removeIndex >= 0 && removeIndex < currentToppings.size()) {
+                            Topping removedTopping = currentToppings.get(removeIndex);
+                            platter.removeTopping(removedTopping);
+                            System.out.println(removedTopping.getName() + " removed!");
+                        } else {
+                            System.out.println("\nInvalid selection. Try again.");
+                        }
+
+                    } catch (NumberFormatException e) {
+                        System.out.println("\nPlease enter a valid number.");
+                    }
+                }
+            }
+        }
+
+        // Track whether the platter already has a meat or premium topping.
         boolean hasSelectedMeat = false;
         boolean hasSelectedPremium = false;
+
+        // Signature platters start with toppings, so check them.
+        for (Topping topping : platter.getToppings()) {
+            if (topping.getCategory().equals(Menu.MEAT_CATEGORY)) {
+                hasSelectedMeat = true;
+            }
+            if (topping.getCategory().equals(Menu.PREMIUM_CATEGORY)) {
+                hasSelectedPremium = true;
+            }
+        }
 
         // Display available meat options.
         System.out.println("\nChoose a meat:");
@@ -757,7 +808,8 @@ public class UserInterface {
             Item item = currentOrder.getItems().get(i);
 
             System.out.println("\nPlatter " + (i + 1));
-            System.out.println("Type: " + item.getPlatterType());
+            System.out.println("Platter: " + item.getName());
+            System.out.println("Base: " + item.getPlatterType());
             System.out.println("Size: " + item.getSize());
 
             // Display the special customization if selected.

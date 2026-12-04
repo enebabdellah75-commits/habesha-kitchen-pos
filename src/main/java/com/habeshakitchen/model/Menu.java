@@ -61,7 +61,7 @@ public class Menu {
     public static final List<String> MAIN_SIDES =
             List.of("Lentil Sambusa", "Beef Sambusa");
 
-    // Optional signature platter names.
+    // Signature platter names.
     public static final List<String> SIGNATURE_ITEMS =
             List.of("Beyaynetu", "Doro Special", "Kitfo Special");
 
@@ -89,13 +89,6 @@ public class Menu {
                         "Invalid platter size: " + size);
         }
     }
-    /**
-     * Creates an Injera platter using the selected size and base type.
-     *
-     * @param size selected platter size
-     * @param platterType selected platter base
-     * @return a new InjeraPlatter
-     */
 
     /**
      * Creates an Injera platter using the selected size and base type.
@@ -120,6 +113,34 @@ public class Menu {
     }
 
     /**
+     * Creates a signature platter using its selected name and size.
+     *
+     * @param name selected signature platter
+     * @param size selected platter size
+     * @return the matching signature platter
+     */
+    public static InjeraPlatter createSignaturePlatter(String name, String size) {
+
+        // Make sure the selected size is available on the menu.
+        if (!PLATTER_SIZES.contains(size)) {
+            throw new IllegalArgumentException("Invalid platter size: " + size);
+        }
+
+        // Create the selected signature platter.
+        switch (name) {
+            case "Beyaynetu":
+                return new Beyaynetu(size);
+            case "Doro Special":
+                return new DoroSpecial(size);
+            case "Kitfo Special":
+                return new KitfoSpecial(size);
+            default:
+                throw new IllegalArgumentException(
+                        "Invalid signature platter: " + name);
+        }
+    }
+
+    /**
      * Returns the drink price based on the selected size.
      *
      * @param size selected drink size
@@ -140,7 +161,6 @@ public class Menu {
                         "Invalid drink size: " + size);
         }
     }
-
 
     /**
      * Returns the price of a main side.
@@ -173,14 +193,12 @@ public class Menu {
         return new Drink(name, size, getDrinkPrice(size));
     }
 
-
     /**
      * Returns the meat price based on the selected platter size.
      *
      * @param size selected platter size
      * @return meat price
      */
-
     public static double getMeatPrice(String size) {
 
         // Determine the meat price using the selected platter size.
@@ -218,15 +236,13 @@ public class Menu {
                         "Invalid platter size: " + size);
         }
     }
+
     /**
      * Returns the premium topping price based on platter size.
      *
      * @param size selected platter size
      * @return premium topping price
      */
-
-
-
     public static double getPremiumToppingPrice(String size) {
 
         // Determine the premium topping price using platter size.
@@ -241,8 +257,8 @@ public class Menu {
                 throw new IllegalArgumentException(
                         "Invalid platter size: " + size);
         }
-
     }
+
     /**
      * Returns the price for an extra premium topping
      * based on the selected platter size.
@@ -265,6 +281,7 @@ public class Menu {
                         "Invalid platter size: " + size);
         }
     }
+
     /**
      * Returns the price of a regular topping.
      * Regular toppings are included with the platter.
@@ -318,6 +335,7 @@ public class Menu {
     public static Topping createPremiumTopping(String name, String size) {
         return new Topping(name, PREMIUM_CATEGORY, getPremiumToppingPrice(size));
     }
+
     /**
      * Creates a condiment that is included with the platter.
      *
@@ -349,27 +367,4 @@ public class Menu {
     public static Topping createExtraPremiumTopping(String name, String size) {
         return new Topping("Extra " + name, PREMIUM_CATEGORY, getExtraPremiumToppingPrice(size));
     }
-    /**
-     * Creates a signature platter using its selected name and size.
-     *
-     * @param name selected signature platter
-     * @param size selected platter size
-     * @return the matching signature platter
-     */
-    public static InjeraPlatter createSignaturePlatter(String name, String size) {
-
-        // Create the selected signature platter.
-        switch (name) {
-            case "Beyaynetu":
-                return new Beyaynetu(size);
-            case "Doro Special":
-                return new DoroSpecial(size);
-            case "Kitfo Special":
-                return new KitfoSpecial(size);
-            default:
-                throw new IllegalArgumentException(
-                        "Invalid signature platter: " + name);
-        }
-    }
-
 }

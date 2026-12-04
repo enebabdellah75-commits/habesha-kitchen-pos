@@ -23,4 +23,8 @@ public class DoroSpecial extends InjeraPlatter {
         addTopping(Menu.createPremiumTopping("Ayib", size));
         addTopping(Menu.createPremiumTopping("Niter Kibbeh Drizzle", size));
     }
+    @Override
+    public String getName() {
+        return "Doro Special";
+    }
 }

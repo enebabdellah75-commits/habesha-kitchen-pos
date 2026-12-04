@@ -52,6 +52,17 @@ public abstract class Item {
         return platterType;
     }
 
+
+    /**
+     * Returns the display name of this item.
+     * Signature platters override this with their own name.
+     *
+     * @return the item name
+     */
+    public String getName() {
+        return "Custom Platter";
+    }
+
     /**
      * Adds a topping to this item.
      *

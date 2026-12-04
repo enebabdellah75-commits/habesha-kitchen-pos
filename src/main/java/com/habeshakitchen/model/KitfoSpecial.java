@@ -28,4 +28,12 @@ public class KitfoSpecial extends InjeraPlatter {
         // Add Mitmita as a condiment.
         addTopping(Menu.createCondiment("Mitmita"));
     }
+
+
+    @Override
+    public String getName() {
+        return "Kitfo Special";
+    }
+
+
 }

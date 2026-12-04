@@ -23,4 +23,9 @@ public class Beyaynetu extends InjeraPlatter {
         // Add Ayib as a premium topping.
         addTopping(Menu.createPremiumTopping("Ayib", size));
     }
+    @Override
+    public String getName() {
+        return "Beyaynetu";
+    }
+
 }

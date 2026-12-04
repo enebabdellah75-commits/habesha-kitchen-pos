@@ -32,16 +32,20 @@ public class ReceiptWriter {
         if (!receiptsFolder.exists()) {
             receiptsFolder.mkdirs();
         }
-
-        // Create a timestamp for the receipt filename.
-        DateTimeFormatter formatter =
-                DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss");
-
         // Capture the current date and time once for this receipt.
         LocalDateTime receiptDateTime = LocalDateTime.now();
 
-// Format the timestamp for the receipt filename.
+        // Format used for the receipt filename.
+        DateTimeFormatter formatter =
+                DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss");
+
+        // Format used for the date printed on the receipt.
+        DateTimeFormatter displayFormatter =
+                DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+
+        // Format the timestamp for the receipt filename.
         String timestamp = receiptDateTime.format(formatter);
+
 
         File receiptFile = new File(
                 receiptsFolder, timestamp + ".txt"
@@ -60,14 +64,17 @@ public class ReceiptWriter {
             writer.write("================================");
             writer.newLine();
 
-            writer.write("Date: " + receiptDateTime);
+            writer.write("Date: " + receiptDateTime.format(displayFormatter));
             writer.newLine();
             writer.newLine();
 
             // Write platter details.
             for (Item item : order.getItems()) {
 
-                writer.write("Platter: " + item.getPlatterType());
+                writer.write("Platter: " + item.getName());
+                writer.newLine();
+
+                writer.write("Base: " + item.getPlatterType());
                 writer.newLine();
 
                 writer.write("Size: " + item.getSize());
