@@ -53,6 +53,15 @@ public abstract class Item {
     }
 
     /**
+     * Adds a topping to this item.
+     *
+     * @param topping the topping to add
+     */
+    public void addTopping(Topping topping) {
+        toppings.add(topping);
+    }
+
+    /**
      * Returns a copy of the toppings selected for this item.
      * This prevents other classes from directly changing the internal list.
      *
@@ -62,11 +71,14 @@ public abstract class Item {
         return new ArrayList<>(toppings);
     }
 
-    // Adds a topping to the selected item.
-    public void addTopping(Topping topping) {
-        toppings.add(topping);
+    /**
+     * Removes a topping from this item.
+     *
+     * @param topping the topping to remove
+     */
+    public void removeTopping(Topping topping) {
+        toppings.remove(topping);
     }
-
     /**
      * Calculates the combined price of all toppings on this item.
      *
