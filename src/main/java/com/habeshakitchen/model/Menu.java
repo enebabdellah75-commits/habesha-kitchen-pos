@@ -349,9 +349,27 @@ public class Menu {
     public static Topping createExtraPremiumTopping(String name, String size) {
         return new Topping("Extra " + name, PREMIUM_CATEGORY, getExtraPremiumToppingPrice(size));
     }
+    /**
+     * Creates a signature platter using its selected name and size.
+     *
+     * @param name selected signature platter
+     * @param size selected platter size
+     * @return the matching signature platter
+     */
+    public static InjeraPlatter createSignaturePlatter(String name, String size) {
 
-
-
-
+        // Create the selected signature platter.
+        switch (name) {
+            case "Beyaynetu":
+                return new Beyaynetu(size);
+            case "Doro Special":
+                return new DoroSpecial(size);
+            case "Kitfo Special":
+                return new KitfoSpecial(size);
+            default:
+                throw new IllegalArgumentException(
+                        "Invalid signature platter: " + name);
+        }
+    }
 
 }

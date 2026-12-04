@@ -219,42 +219,72 @@ public class UserInterface {
                 return;
         }
 
-        System.out.println("\nChoose a platter base:");
-        System.out.println("1) Teff Injera");
-        System.out.println("2) Mixed Injera");
-        System.out.println("3) Barley Injera");
-        System.out.println("4) Rice Bowl");
+
+        System.out.println("\nChoose a platter type:");
+        System.out.println("1) Custom Platter");
+        System.out.println("2) Beyaynetu");
+        System.out.println("3) Doro Special");
+        System.out.println("4) Kitfo Special");
 
         System.out.print("Choose an option: ");
+        String platterChoice = scanner.nextLine();
 
-        String baseChoice = scanner.nextLine();
-
+        InjeraPlatter platter;
         String platterType;
 
-        switch (baseChoice) {
+        switch (platterChoice) {
             case "1":
-                platterType = "Teff Injera";
+                System.out.println("\nChoose a platter base:");
+                System.out.println("1) Teff Injera");
+                System.out.println("2) Mixed Injera");
+                System.out.println("3) Barley Injera");
+                System.out.println("4) Rice Bowl");
+
+                System.out.print("Choose an option: ");
+                String baseChoice = scanner.nextLine();
+
+                switch (baseChoice) {
+                    case "1":
+                        platterType = "Teff Injera";
+                        break;
+                    case "2":
+                        platterType = "Mixed Injera";
+                        break;
+                    case "3":
+                        platterType = "Barley Injera";
+                        break;
+                    case "4":
+                        platterType = "Rice Bowl";
+                        break;
+                    default:
+                        System.out.println("Invalid platter base.");
+                        return;
+                }
+
+                platter = Menu.createPlatter(size, platterType);
                 break;
 
             case "2":
-                platterType = "Mixed Injera";
+                platter = Menu.createSignaturePlatter("Beyaynetu", size);
+                platterType = "Beyaynetu";
                 break;
 
             case "3":
-                platterType = "Barley Injera";
+                platter = Menu.createSignaturePlatter("Doro Special", size);
+                platterType = "Doro Special";
                 break;
 
             case "4":
-                platterType = "Rice Bowl";
+                platter = Menu.createSignaturePlatter("Kitfo Special", size);
+                platterType = "Kitfo Special";
                 break;
 
             default:
-                System.out.println("\nInvalid platter base.");
+                System.out.println("Invalid platter selection.");
                 return;
         }
 
-        // Create the platter using the existing Menu class.
-        InjeraPlatter platter = Menu.createPlatter(size, platterType);
+
 
         // Track whether the customer selected meat.
 
