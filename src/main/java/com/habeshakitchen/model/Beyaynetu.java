@@ -1,16 +1,15 @@
-
 package com.habeshakitchen.model;
 
 /**
  * Represents the Beyaynetu signature platter.
- * The platter starts with a traditional selection of Ethiopian toppings.
+ * Includes a traditional selection of Ethiopian dishes.
  */
 public class Beyaynetu extends InjeraPlatter {
 
     /**
-     * Creates a Beyaynetu platter with its default toppings.
+     * Creates a Beyaynetu platter with default toppings.
      *
-     * @param size the selected platter size
+     * @param size selected platter size
      */
     public Beyaynetu(String size) {
         super(size, "Teff Injera");
