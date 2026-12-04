@@ -5,12 +5,14 @@ import java.util.List;
 import com.habeshakitchen.model.Side;
 import com.habeshakitchen.model.*;
 import com.habeshakitchen.util.ReceiptWriter;
+import com.habeshakitchen.util.ConsoleColors;
 
 
 /**
  * Handles the customer-facing menus for Habesha Kitchen POS.
  */
 public class UserInterface {
+
 
     private Scanner scanner;
 
@@ -33,7 +35,13 @@ public class UserInterface {
 
         while (running) {
 
-            System.out.println("\n===== HABESHA KITCHEN =====");
+            // Display the home screen title inside a box.
+            System.out.println("\n" + ConsoleColors.BOLD + ConsoleColors.CYAN);
+            System.out.println("╔══════════════════════════╗");
+            System.out.println("║     HABESHA KITCHEN      ║");
+            System.out.println("║   Ethiopian Restaurant   ║");
+            System.out.println("╚══════════════════════════╝");
+            System.out.print(ConsoleColors.RESET);
             System.out.println("1) New Order");
             System.out.println("0) Exit");
             System.out.print("Choose an option: ");
@@ -220,13 +228,11 @@ public class UserInterface {
                 return;
         }
 
-
         System.out.println("\nChoose a platter type:");
         System.out.println("1) Custom Platter");
         System.out.println("2) Beyaynetu");
         System.out.println("3) Doro Special");
         System.out.println("4) Kitfo Special");
-
         System.out.print("Choose an option: ");
         String platterChoice = scanner.nextLine();
 
